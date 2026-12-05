@@ -5573,10 +5573,209 @@ dialog.detail-dialog {
   cursor: pointer;
 }
 
+/* Mobile Admin Dashboard (Ringkasan) */
+.m-dash-header {
+  padding: 1rem 1rem 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.m-dash-owner {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-inline-size: 0;
+}
+
+.m-dash-owner img {
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #2A635B;
+  flex-shrink: 0;
+}
+
+.m-dash-owner span {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: #3B635C;
+}
+
+.m-dash-owner h1 {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #184740;
+}
+
+.m-dash-add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: var(--radius-pill);
+  border: 0;
+  background: #2A635B;
+  color: #FFFFFF;
+  padding: 0.5rem 0.875rem;
+  font: inherit;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.m-dash-main {
+  padding: 0 1rem 5.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.m-dash-sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.m-dash-sec-head h2 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #184740;
+}
+
+.m-dash-sec-head span,
+.m-dash-sec-head button {
+  font: inherit;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: #3B635C;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.m-dash-sec-head button {
+  color: #2A635B;
+}
+
+.m-dash-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.m-dash-kpi {
+  border-radius: 1rem;
+  padding: 1rem;
+  border: 1px solid #BFC8C5;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.m-dash-kpi.is-pink { background: #E2F4F6; }
+.m-dash-kpi.is-yellow { background: #E4F2EE; }
+.m-dash-kpi.is-lavender { background: #EBF0F2; }
+.m-dash-kpi.is-peach { background: #FDF6E7; }
+
+.m-dash-kpi__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: #3B635C;
+}
+
+.m-dash-kpi__top svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+  color: #2A635B;
+}
+
+.m-dash-kpi strong {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #184740;
+  font-variant-numeric: tabular-nums;
+}
+
+.m-dash-kpi__sub {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: #3B635C;
+}
+
+.m-dash-kpi__sub.is-teal {
+  color: #006874;
+}
+
+.m-dash-pkg-list {
+  background: #FFFFFF;
+  border: 1px solid #BFC8C5;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.m-dash-pkg-row {
+  padding: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-block-end: 1px solid #BFC8C5;
+}
+
+.m-dash-pkg-row:last-child {
+  border-block-end: 0;
+}
+
+.m-dash-pkg-row__left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-inline-size: 0;
+}
+
+.m-dash-pkg-row__left img {
+  inline-size: 3rem;
+  block-size: 3rem;
+  border-radius: 0.5rem;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.m-dash-pkg-row__left strong {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #184740;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.m-dash-pkg-row__left span {
+  display: block;
+  font-size: 0.75rem;
+  color: #3B635C;
+  font-variant-numeric: tabular-nums;
+}
+
 /* ==========================================================================
    DESKTOP ADMIN WORKSPACE (Stitch Tambah Paket Website > 900px)
    ========================================================================== */
-.sr-only {
+.sr-only,
+.visually-hidden {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -5586,6 +5785,11 @@ dialog.detail-dialog {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+.m-upload-main input[type="file"],
+.m-upload-slot input[type="file"] {
+  display: none;
 }
 
 .admin-desk-shell {
