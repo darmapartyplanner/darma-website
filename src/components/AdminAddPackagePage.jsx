@@ -192,17 +192,6 @@ export default function AdminAddPackagePage({
           <path d="m3.3 7 8.7 5 8.7-5M12 22V12" />
         </svg>
       </button>
-      <button
-        type="button"
-        aria-label="Profil Owner"
-        className={`m-admin-float-nav__btn ${deskTab === "profile" ? "is-active" : ""}`}
-        onClick={() => setDeskTab("profile")}
-      >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-          <circle cx="12" cy="8" r="4" />
-          <path d="M4 20a8 8 0 0 1 16 0" />
-        </svg>
-      </button>
     </nav>
   );
 
@@ -296,18 +285,23 @@ export default function AdminAddPackagePage({
       {deskTab === "dashboard" ? (
         <div className="m-bk-page">
           <header className="m-dash-header">
-            <div className="m-dash-owner">
+            <button
+              type="button"
+              className="m-dash-owner m-dash-owner--btn"
+              aria-label="Buka Profil Admin"
+              onClick={() => setDeskTab("profile")}
+            >
               <img
-                src="/images/stitch-owner-avatar.jpg"
+                src={adminProfile.avatar}
                 alt="Kak Darma — Admin Owner"
                 width="40"
                 height="40"
               />
               <div>
                 <span>Panel Admin • Kota Padang</span>
-                <h1>Halo, Kak Darma</h1>
+                <h1>Halo, {adminProfile.name || "Kak Darma"}</h1>
               </div>
-            </div>
+            </button>
 
             <button
               type="button"
@@ -727,6 +721,16 @@ export default function AdminAddPackagePage({
         <div className="m-bk-page">
           <header className="m-bk-header">
             <div className="m-bk-header__left">
+              <button
+                type="button"
+                className="m-circle-icon-btn"
+                aria-label="Kembali ke dashboard admin"
+                onClick={() => setDeskTab("dashboard")}
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="m15 18-6-6 6-6" />
+                </svg>
+              </button>
               <div>
                 <h1 className="m-bk-title">Profil Admin</h1>
                 <span className="m-bk-sub">Darma Party • Kota Padang</span>
@@ -853,8 +857,6 @@ export default function AdminAddPackagePage({
               </button>
             </form>
           </main>
-
-          {renderMobileAdminBottomNav()}
         </div>
       ) : (
         <>
