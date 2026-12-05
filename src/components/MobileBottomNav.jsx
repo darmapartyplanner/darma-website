@@ -1,20 +1,55 @@
-import { useState } from "react";
-import { IG_URL, WA_NUMBER } from "../data/content";
+import { useEffect, useState } from "react";
+import { WA_NUMBER } from "../data/content";
 
 export default function MobileBottomNav() {
   const [activeNav, setActiveNav] = useState("home");
+
+  useEffect(() => {
+    const sections = [
+      { id: "m-paket-list", key: "paket" },
+      { id: "galeri", key: "galeri" },
+      { id: "tentang", key: "tentang" },
+    ];
+
+    const onScroll = () => {
+      if (window.scrollY < 180) {
+        setActiveNav("home");
+        return;
+      }
+      const triggerY = window.scrollY + window.innerHeight * 0.42;
+      let current = "home";
+      for (const sec of sections) {
+        const el = document.getElementById(sec.id);
+        if (el && el.offsetTop <= triggerY) {
+          current = sec.key;
+        }
+      }
+      setActiveNav(current);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const waHref = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(
     "Halo Admin Darma Party Planner, saya ingin tanya paket & ketersediaan tanggal."
   )}`;
 
+  const scrollToTop = (e) => {
+    e.preventDefault();
+    setActiveNav("home");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
     <nav className="mobile-bottom-nav" aria-label="Navigasi utama mobile">
       <a
-        href="#"
+        href="#top"
         aria-label="Beranda"
+        aria-current={activeNav === "home" ? "page" : undefined}
         className={`mobile-bottom-nav__btn ${activeNav === "home" ? "is-active" : ""}`}
-        onClick={() => setActiveNav("home")}
+        onClick={scrollToTop}
       >
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
@@ -24,6 +59,7 @@ export default function MobileBottomNav() {
       <a
         href="#m-paket-list"
         aria-label="Paket Dekorasi"
+        aria-current={activeNav === "paket" ? "page" : undefined}
         className={`mobile-bottom-nav__btn ${activeNav === "paket" ? "is-active" : ""}`}
         onClick={() => setActiveNav("paket")}
       >
@@ -34,11 +70,11 @@ export default function MobileBottomNav() {
       </a>
 
       <a
-        href={IG_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Galeri Portofolio Instagram"
-        className="mobile-bottom-nav__btn"
+        href="#galeri"
+        aria-label="Galeri Portofolio"
+        aria-current={activeNav === "galeri" ? "page" : undefined}
+        className={`mobile-bottom-nav__btn ${activeNav === "galeri" ? "is-active" : ""}`}
+        onClick={() => setActiveNav("galeri")}
       >
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
           <rect x="3" y="3" width="18" height="18" rx="2" />
@@ -50,6 +86,7 @@ export default function MobileBottomNav() {
       <a
         href="#tentang"
         aria-label="Tentang Kami"
+        aria-current={activeNav === "tentang" ? "page" : undefined}
         className={`mobile-bottom-nav__btn ${activeNav === "tentang" ? "is-active" : ""}`}
         onClick={() => setActiveNav("tentang")}
       >
