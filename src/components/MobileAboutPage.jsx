@@ -112,16 +112,8 @@ export default function MobileAboutPage({ onBack, onOpenAdmin }) {
             className="m-about-wa-cta"
           >
             <WhatsAppIcon />
-            <span>Konsultasi via WA ({WA_DISPLAY})</span>
+            <span>Konsultasi via WA</span>
           </a>
-
-          <button
-            type="button"
-            className="m-about-admin-link"
-            onClick={onOpenAdmin}
-          >
-            + Kelola / Tambah Paket (Admin)
-          </button>
         </section>
       </div>
     </div>

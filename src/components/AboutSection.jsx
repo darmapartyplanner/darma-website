@@ -92,7 +92,7 @@ export default function AboutSection() {
             className="btn btn--wa btn--sm btn--full"
           >
             <WhatsAppIcon />
-            Konsultasi via WA ({WA_DISPLAY})
+            Konsultasi via WA
           </a>
         </motion.div>
       </div>
