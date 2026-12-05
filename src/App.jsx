@@ -18,6 +18,7 @@ import Footer from "./components/Footer";
 import MobileBottomNav from "./components/MobileBottomNav";
 import MobileHomeShell from "./components/MobileHomeShell";
 import MobileDetailPage from "./components/MobileDetailPage";
+import MobileAboutPage from "./components/MobileAboutPage";
 
 const FAV_STORAGE_KEY = "darma_fav_packages_v1";
 
@@ -194,13 +195,7 @@ export default function App() {
             )}
 
             {mobilePage === "tentang" && (
-              <div className="stitch-mobile-page">
-                {renderMobileSubHeader("Tentang Kami")}
-                <AboutSection />
-                <TestimonialsSection />
-                <FaqSection />
-                <Footer />
-              </div>
+              <MobileAboutPage onBack={() => navigateMobilePage("home")} />
             )}
 
             {mobilePage === "detail" && (
