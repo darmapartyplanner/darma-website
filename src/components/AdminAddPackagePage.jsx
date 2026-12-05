@@ -797,17 +797,12 @@ export default function AdminAddPackagePage({
 
         <h1 className="m-ctx-header__title">Tambah Paket Baru</h1>
 
-        {onLogout ? (
-          <button
-            type="button"
-            className="m-admin-logout-btn"
-            onClick={onLogout}
-          >
-            Keluar
-          </button>
-        ) : (
-          <span className="m-ctx-header__spacer" aria-hidden="true" />
-        )}
+        <span className="m-circle-icon-btn m-circle-icon-btn--teal" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+            <path d="m3.3 7 8.7 5 8.7-5M12 22V12" />
+          </svg>
+        </span>
       </header>
 
       <form id="paket-form" className="m-admin-form" onSubmit={handleSubmit}>
