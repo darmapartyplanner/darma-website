@@ -6405,4 +6405,133 @@ dialog.detail-dialog {
     font-weight: 500;
     color: #3B635C;
   }
+
+  /* Kelola Paket Desktop 2-col Grid */
+  .admin-desk-pkg-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .admin-desk-pkg-card {
+    background: #FFFFFF;
+    border: 1px solid #BFC8C5;
+    border-radius: 1rem;
+    padding: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .admin-desk-pkg-card__img {
+    inline-size: 7rem;
+    block-size: 7rem;
+    border-radius: 0.75rem;
+    object-fit: cover;
+    border: 1px solid #BFC8C5;
+    flex-shrink: 0;
+  }
+
+  .admin-desk-pkg-card__body {
+    flex: 1;
+    min-inline-size: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .admin-desk-pkg-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .admin-desk-pkg-badge {
+    border-radius: var(--radius-pill);
+    padding: 0.15rem 0.625rem;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .admin-desk-pkg-badge.is-active,
+  .admin-desk-pkg-badge.is-custom {
+    background: #D1F8FF;
+    color: #004F58;
+  }
+
+  .admin-desk-pkg-badge.is-peach {
+    background: #FDF6E7;
+    border: 1px solid #BFC8C5;
+    color: #184740;
+  }
+
+  .admin-desk-pkg-cat {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    color: #3B635C;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .admin-desk-pkg-title {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #184740;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .admin-desk-pkg-price {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #2A635B;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .admin-desk-pkg-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-block-start: 0.25rem;
+    flex-wrap: wrap;
+  }
+
+  .admin-desk-pkg-btn {
+    border-radius: var(--radius-pill);
+    background: #E9F3EF;
+    border: 1px solid #BFC8C5;
+    padding: 0.35rem 0.875rem;
+    font: inherit;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    color: #184740;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .admin-desk-pkg-btn:hover {
+    background: #E1EFEA;
+  }
+
+  .admin-desk-pkg-link {
+    border-radius: var(--radius-pill);
+    background: #F8FAF8;
+    border: 1px solid #BFC8C5;
+    padding: 0.35rem 0.875rem;
+    font: inherit;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    color: #2A635B;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .admin-desk-pkg-link:hover {
+    text-decoration: underline;
+  }
 }

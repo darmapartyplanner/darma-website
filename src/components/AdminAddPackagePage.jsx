@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { PACKAGES } from "../data/content";
 
 const CATEGORY_OPTIONS = [
   { value: "Aqiqah & Baby Shower", label: "Aqiqah & Baby", filterKey: "Aqiqah", badge: "Aqiqah • Kota Padang", variant: "pink" },
@@ -112,6 +113,13 @@ export default function AdminAddPackagePage({
   const [deskTab, setDeskTab] = useState("add");
   const [bookingFilter, setBookingFilter] = useState("all");
   const [bookingSearch, setBookingSearch] = useState("");
+  const [pkgFilter, setPkgFilter] = useState("all");
+  const [pkgSearch, setPkgSearch] = useState("");
+
+  const allAdminPackages = [
+    ...customPackages.map((p) => ({ ...p, isCustom: true })),
+    ...PACKAGES.map((p) => ({ ...p, isCustom: false })),
+  ];
 
   const handlePhotoChange = (slotIdx, file) => {
     if (!file) return;
@@ -789,14 +797,14 @@ export default function AdminAddPackagePage({
                   ? "Tambah Paket Baru"
                   : deskTab === "booking"
                   ? "Jadwal Booking"
-                  : "Kelola Paket Custom"}
+                  : "Kelola Paket Dekorasi"}
               </h1>
               <p>
                 {deskTab === "add"
                   ? "Lengkapi foto, harga, dan rincian dekorasi untuk katalog Kota Padang"
                   : deskTab === "booking"
                   ? "Kelola agenda pemasangan dekorasi, status DP, dan pembagian tim area Kota Padang"
-                  : "Daftar paket tambahan yang tersimpan di katalog browser ini"}
+                  : "Atur harga mulai, foto utama, dan status tampil paket di katalog Kota Padang"}
               </p>
             </div>
           </div>
@@ -845,6 +853,36 @@ export default function AdminAddPackagePage({
               >
                 <span>Catat via WA</span>
               </a>
+            </div>
+          )}
+
+          {deskTab === "manage" && (
+            <div className="admin-desk-header__actions">
+              <form
+                role="search"
+                className="admin-desk-search"
+                onSubmit={(e) => e.preventDefault()}
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+                <input
+                  id="pkg-search"
+                  type="search"
+                  aria-label="Cari paket dekorasi"
+                  placeholder="Cari nama paket..."
+                  value={pkgSearch}
+                  onChange={(e) => setPkgSearch(e.target.value)}
+                />
+              </form>
+              <button
+                type="button"
+                className="admin-desk-btn-primary"
+                onClick={() => setDeskTab("add")}
+              >
+                <span>+ Tambah Paket Baru</span>
+              </button>
             </div>
           )}
         </header>
@@ -997,36 +1035,102 @@ export default function AdminAddPackagePage({
               </section>
             </div>
           ) : deskTab === "manage" ? (
-            <section className="admin-desk-card">
-              <div className="admin-desk-card__head">
-                <h2>Paket Tersimpan ({customPackages.length})</h2>
-                <span>Tersimpan di Katalog</span>
+            <div className="admin-desk-booking-wrap">
+              <div className="admin-desk-filter-chips" role="tablist" aria-label="Filter kategori paket">
+                {[
+                  { id: "all", label: `Semua (${allAdminPackages.length})` },
+                  { id: "Aqiqah", label: "Aqiqah & Baby" },
+                  { id: "Bridal", label: "Bridal & Table" },
+                  { id: "Ultah Anak", label: "Ulang Tahun" },
+                  { id: "Hotel", label: "Sweet 17 & Ballroom" },
+                ].map((chip) => (
+                  <button
+                    key={chip.id}
+                    type="button"
+                    aria-pressed={pkgFilter === chip.id}
+                    className={`admin-desk-chip ${pkgFilter === chip.id ? "is-active" : ""}`}
+                    onClick={() => setPkgFilter(chip.id)}
+                  >
+                    {chip.label}
+                  </button>
+                ))}
               </div>
-              {customPackages.length === 0 ? (
-                <p className="admin-desk-empty">
-                  Belum ada paket tambahan yang dibuat. Klik tab <strong>Tambah Paket</strong> untuk menambahkan paket baru.
-                </p>
-              ) : (
-                <div className="admin-desk-saved-grid">
-                  {customPackages.map((item) => (
-                    <div key={item.id} className="m-admin-saved-item">
-                      <img src={item.image} alt={item.title} width="56" height="56" />
-                      <div className="m-admin-saved-item__meta">
-                        <strong>{item.title}</strong>
-                        <span>{item.price}</span>
+
+              <section className="admin-desk-pkg-grid" aria-label="Daftar paket dekorasi">
+                {allAdminPackages
+                  .filter((item) => {
+                    const matchCat = pkgFilter === "all" || item.filterKey === pkgFilter;
+                    const q = pkgSearch.trim().toLowerCase();
+                    const matchQuery =
+                      !q ||
+                      `${item.title} ${item.moment} ${item.badge}`.toLowerCase().includes(q);
+                    return matchCat && matchQuery;
+                  })
+                  .map((item) => (
+                    <article key={item.id} className="admin-desk-pkg-card">
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        width="112"
+                        height="112"
+                        className="admin-desk-pkg-card__img"
+                      />
+                      <div className="admin-desk-pkg-card__body">
+                        <div className="admin-desk-pkg-card__top">
+                          <span
+                            className={`admin-desk-pkg-badge ${
+                              item.isCustom
+                                ? "is-custom"
+                                : item.filterKey === "Hotel"
+                                ? "is-peach"
+                                : "is-active"
+                            }`}
+                          >
+                            {item.isCustom
+                              ? "Custom Admin"
+                              : item.filterKey === "Hotel"
+                              ? "Favorit Hotel"
+                              : "Aktif di Katalog"}
+                          </span>
+                          <span className="admin-desk-pkg-cat">{item.moment}</span>
+                        </div>
+                        <h2 className="admin-desk-pkg-title">{item.title}</h2>
+                        <span className="admin-desk-pkg-price">{item.price}</span>
+                        <div className="admin-desk-pkg-actions">
+                          <button
+                            type="button"
+                            className="admin-desk-pkg-btn"
+                            onClick={() => {
+                              setNama(item.title);
+                              setPalet(item.paletteLabel || "");
+                              setDeskripsi(item.desc || "");
+                              setDeskTab("add");
+                            }}
+                          >
+                            Edit / Duplikat
+                          </button>
+                          <button
+                            type="button"
+                            className="admin-desk-pkg-link"
+                            onClick={onBack}
+                          >
+                            Lihat Detail
+                          </button>
+                          {item.isCustom && (
+                            <button
+                              type="button"
+                              className="m-admin-saved-item__del"
+                              onClick={() => onDeletePackage?.(item.id)}
+                            >
+                              Hapus
+                            </button>
+                          )}
+                        </div>
                       </div>
-                      <button
-                        type="button"
-                        className="m-admin-saved-item__del"
-                        onClick={() => onDeletePackage?.(item.id)}
-                      >
-                        Hapus
-                      </button>
-                    </div>
+                    </article>
                   ))}
-                </div>
-              )}
-            </section>
+              </section>
+            </div>
           ) : (
             <form id="paket-form-desktop" className="admin-desk-grid" onSubmit={handleSubmit}>
               {/* Left 7 Cols */}
