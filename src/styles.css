@@ -5132,6 +5132,317 @@ dialog.detail-dialog {
   cursor: pointer;
 }
 
+.m-admin-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.m-admin-tab-btn {
+  border-radius: var(--radius-pill);
+  border: 1px solid #2A635B;
+  background: #E9F3EF;
+  color: #2A635B;
+  padding: 0.38rem 0.8rem;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Mobile Jadwal Booking View */
+.m-bk-page {
+  min-block-size: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #F8FAF8;
+}
+
+.m-bk-header {
+  padding: 1rem 1rem 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.m-bk-header__left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.m-bk-title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #184740;
+}
+
+.m-bk-sub {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: #3B635C;
+}
+
+.m-bk-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border-radius: var(--radius-pill);
+  background: #2A635B;
+  color: #FFFFFF;
+  padding: 0.5rem 0.875rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.m-bk-wa-btn svg {
+  inline-size: 0.9rem;
+  block-size: 0.9rem;
+}
+
+.m-bk-main {
+  padding: 0 1rem 5.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.m-bk-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.m-bk-kpi {
+  border-radius: 1rem;
+  padding: 0.75rem;
+  border: 1px solid #BFC8C5;
+  display: flex;
+  flex-direction: column;
+}
+
+.m-bk-kpi.is-pink { background: #E2F4F6; }
+.m-bk-kpi.is-yellow { background: #E4F2EE; }
+.m-bk-kpi.is-peach { background: #FDF6E7; }
+
+.m-bk-kpi span {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: #3B635C;
+}
+
+.m-bk-kpi strong {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #184740;
+  font-variant-numeric: tabular-nums;
+}
+
+.m-bk-search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #FFFFFF;
+  border: 1px solid #BFC8C5;
+  border-radius: 1rem;
+  padding: 0.625rem 0.875rem;
+}
+
+.m-bk-search svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+  color: #3B635C;
+  flex-shrink: 0;
+}
+
+.m-bk-search input {
+  inline-size: 100%;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  font-size: 0.75rem;
+  color: #184740;
+}
+
+.m-bk-search input:focus {
+  outline: none;
+}
+
+.m-bk-chips {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-block-end: 0.25rem;
+  scrollbar-width: none;
+}
+
+.m-bk-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.m-bk-chip {
+  flex-shrink: 0;
+  border-radius: var(--radius-pill);
+  border: 1px solid #BFC8C5;
+  background: #FFFFFF;
+  color: #3B635C;
+  padding: 0.4rem 1rem;
+  font: inherit;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.m-bk-chip.is-active {
+  background: #2A635B;
+  color: #FFFFFF;
+  border-color: #2A635B;
+}
+
+.m-bk-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.m-bk-card {
+  background: #FFFFFF;
+  border: 1px solid #BFC8C5;
+  border-radius: 1rem;
+  padding: 0.875rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.m-bk-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.m-bk-card__info {
+  display: flex;
+  flex-direction: column;
+}
+
+.m-bk-card__info strong {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #184740;
+}
+
+.m-bk-card__info span {
+  font-size: 0.75rem;
+  color: #3B635C;
+}
+
+.m-bk-status {
+  border-radius: var(--radius-pill);
+  padding: 0.2rem 0.625rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.m-bk-status.is-pending {
+  background: #FDF6E7;
+  border: 1px solid #BFC8C5;
+  color: #184740;
+}
+
+.m-bk-status.is-confirmed {
+  background: #D1F8FF;
+  color: #004F58;
+}
+
+.m-bk-status.is-done {
+  background: #E9F3EF;
+  border: 1px solid #BFC8C5;
+  color: #3B635C;
+}
+
+.m-bk-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block-start: 0.5rem;
+  border-block-start: 1px solid #BFC8C5;
+  font-size: 0.6875rem;
+  font-weight: 500;
+}
+
+.m-bk-venue {
+  color: #3B635C;
+}
+
+.m-bk-follow {
+  color: #006874;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.m-bk-team {
+  color: #2A635B;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.m-admin-float-nav {
+  position: fixed;
+  inset-block-end: 1rem;
+  inset-inline: 0;
+  margin-inline: auto;
+  inline-size: calc(100% - 2rem);
+  max-inline-size: 22.375rem;
+  z-index: 30;
+  background: #2A635B;
+  color: #FFFFFF;
+  border-radius: var(--radius-pill);
+  padding: 0.5rem 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 10px 25px rgba(24, 71, 64, 0.28);
+}
+
+.m-admin-float-nav__btn {
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  color: #FFFFFF;
+  opacity: 0.82;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.m-admin-float-nav__btn.is-active {
+  background: #FFFFFF;
+  color: #2A635B;
+  opacity: 1;
+}
+
+.m-admin-float-nav__btn svg {
+  inline-size: 1.2rem;
+  block-size: 1.2rem;
+}
+
 /* ==========================================================================
    DESKTOP ADMIN WORKSPACE (Stitch Tambah Paket Website > 900px)
    ========================================================================== */

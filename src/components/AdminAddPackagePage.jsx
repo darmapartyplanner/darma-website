@@ -192,6 +192,189 @@ export default function AdminAddPackagePage({
   return (
     <>
     <div className="stitch-mobile-page stitch-admin-page">
+      {deskTab === "booking" ? (
+        <div className="m-bk-page">
+          <header className="m-bk-header">
+            <div className="m-bk-header__left">
+              <button
+                type="button"
+                className="m-circle-icon-btn"
+                aria-label="Kembali ke tambah paket"
+                onClick={() => setDeskTab("add")}
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="m15 18-6-6 6-6" />
+                </svg>
+              </button>
+              <div>
+                <h1 className="m-bk-title">Jadwal Booking</h1>
+                <span className="m-bk-sub">Desember 2026 • Kota Padang</span>
+              </div>
+            </div>
+
+            <a
+              href="https://wa.me/6281268512796"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="m-bk-wa-btn"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+              <span>WA</span>
+            </a>
+          </header>
+
+          <main className="m-bk-main">
+            <div className="m-bk-kpi-grid">
+              <div className="m-bk-kpi is-pink">
+                <span>Total</span>
+                <strong>18</strong>
+              </div>
+              <div className="m-bk-kpi is-yellow">
+                <span>Terkunci</span>
+                <strong>12</strong>
+              </div>
+              <div className="m-bk-kpi is-peach">
+                <span>Tunggu DP</span>
+                <strong>4</strong>
+              </div>
+            </div>
+
+            <form
+              role="search"
+              className="m-bk-search"
+              onSubmit={(e) => e.preventDefault()}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <input
+                id="mob-bk-search"
+                type="search"
+                aria-label="Cari jadwal klien atau venue"
+                placeholder="Cari klien atau venue Padang..."
+                value={bookingSearch}
+                onChange={(e) => setBookingSearch(e.target.value)}
+              />
+            </form>
+
+            <div className="m-bk-chips" role="tablist" aria-label="Filter status booking">
+              {[
+                { id: "all", label: "Semua" },
+                { id: "pending", label: "Menunggu DP" },
+                { id: "confirmed", label: "Terkonfirmasi" },
+                { id: "done", label: "Selesai" },
+              ].map((chip) => (
+                <button
+                  key={chip.id}
+                  type="button"
+                  aria-pressed={bookingFilter === chip.id}
+                  className={`m-bk-chip ${bookingFilter === chip.id ? "is-active" : ""}`}
+                  onClick={() => setBookingFilter(chip.id)}
+                >
+                  {chip.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="m-bk-cards">
+              {BOOKING_SCHEDULE.filter((row) => {
+                const matchStatus = bookingFilter === "all" || row.status === bookingFilter;
+                const q = bookingSearch.trim().toLowerCase();
+                const matchQuery =
+                  !q ||
+                  `${row.client} ${row.packageName} ${row.venue}`.toLowerCase().includes(q);
+                return matchStatus && matchQuery;
+              }).map((row) => (
+                <article key={row.id} className="m-bk-card">
+                  <div className="m-bk-card__top">
+                    <div className="m-bk-card__info">
+                      <strong>
+                        {row.client} — {row.packageName}
+                      </strong>
+                      <span>{row.dateTime} WIB</span>
+                    </div>
+                    <span className={`m-bk-status is-${row.status}`}>{row.statusLabel}</span>
+                  </div>
+                  <div className="m-bk-card__foot">
+                    <span className="m-bk-venue">{row.venue}</span>
+                    {row.status === "pending" ? (
+                      <a
+                        href={`https://wa.me/6281268512796?text=${encodeURIComponent(
+                          `Halo ${row.client}, follow up DP untuk ${row.packageName} (${row.dateTime} di ${row.venue}).`
+                        )}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="m-bk-follow"
+                      >
+                        Follow Up WA
+                      </a>
+                    ) : (
+                      <span className="m-bk-team">
+                        {row.status === "done" ? "Lunas" : `Tim: ${row.team.replace(" Orang", " Org")}`}
+                      </span>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </main>
+
+          <nav aria-label="Navigasi admin" className="m-admin-float-nav">
+            <button
+              type="button"
+              aria-label="Tambah Paket"
+              className="m-admin-float-nav__btn"
+              onClick={() => setDeskTab("add")}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+                <path d="M12 8v8M8 12h8" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              aria-label="Jadwal Booking"
+              className="m-admin-float-nav__btn is-active"
+              onClick={() => setDeskTab("booking")}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <path d="M16 2v4M8 2v4M3 10h18" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              aria-label="Lihat Katalog"
+              className="m-admin-float-nav__btn"
+              onClick={onBack}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d="M3 9l2-5h14l2 5" />
+                <path d="M3 9v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9" />
+                <path d="M9 21V12h6v9" />
+              </svg>
+            </button>
+            {onLogout && (
+              <button
+                type="button"
+                aria-label="Keluar Admin"
+                className="m-admin-float-nav__btn"
+                onClick={onLogout}
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                  <polyline points="16 17 21 12 16 7" />
+                  <line x1="21" y1="12" x2="9" y2="12" />
+                </svg>
+              </button>
+            )}
+          </nav>
+        </div>
+      ) : (
+        <>
       {/* Contextual Header */}
       <header className="m-ctx-header">
         <button
@@ -207,22 +390,24 @@ export default function AdminAddPackagePage({
 
         <h1 className="m-ctx-header__title">Tambah Paket Baru</h1>
 
-        {onLogout ? (
+        <div className="m-admin-head-actions">
           <button
             type="button"
-            className="m-admin-logout-btn"
-            onClick={onLogout}
+            className="m-admin-tab-btn"
+            onClick={() => setDeskTab("booking")}
           >
-            Keluar
+            Jadwal
           </button>
-        ) : (
-          <span className="m-circle-icon-btn m-circle-icon-btn--teal" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <rect x="3" y="8" width="18" height="12" rx="2" />
-              <path d="M12 8v12M3 12h18" />
-            </svg>
-          </span>
-        )}
+          {onLogout && (
+            <button
+              type="button"
+              className="m-admin-logout-btn"
+              onClick={onLogout}
+            >
+              Keluar
+            </button>
+          )}
+        </div>
       </header>
 
       <form id="paket-form" className="m-admin-form" onSubmit={handleSubmit}>
@@ -481,6 +666,8 @@ export default function AdminAddPackagePage({
           Simpan Paket
         </button>
       </footer>
+        </>
+      )}
     </div>
 
     {/* Desktop Admin Workspace (> 900px, matches Stitch Desktop Tambah Paket) */}
