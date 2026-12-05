@@ -39,14 +39,14 @@ export default function BalloonScene3D({ paused = false }) {
     const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 50);
     camera.position.set(0, 0, 9.5);
 
-    const hemiLight = new THREE.HemisphereLight(0xfff8f4, 0xe7d6e6, 1.55);
+    const hemiLight = new THREE.HemisphereLight(0xf8faf8, 0xd1e2dc, 1.55);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfff1e6, 1.65);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.6);
     keyLight.position.set(4.5, 6, 6);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xf3d1dc, 1.1);
+    const rimLight = new THREE.DirectionalLight(0xd1f8ff, 1.05);
     rimLight.position.set(-5, -2, 4);
     scene.add(rimLight);
 
@@ -71,13 +71,13 @@ export default function BalloonScene3D({ paused = false }) {
     });
 
     const balloonSpecs = [
-      { color: 0xf6ced9, pos: [-3.85, 1.85, -1.2], scale: 0.72, speed: 0.75, phase: 0.2, rough: 0.25, metal: 0.06 },
-      { color: 0xfff5eb, pos: [3.95, 2.1, -1.6], scale: 0.82, speed: 0.62, phase: 1.4, rough: 0.2, metal: 0.12 },
-      { color: 0xddd4fa, pos: [4.35, -1.35, -0.9], scale: 0.64, speed: 0.84, phase: 2.5, rough: 0.28, metal: 0.05 },
-      { color: 0xf4dfba, pos: [-4.25, -1.55, -1.8], scale: 0.68, speed: 0.68, phase: 3.7, rough: 0.22, metal: 0.18 },
-      { color: 0xd99ab0, pos: [1.55, 2.55, -2.4], scale: 0.54, speed: 0.9, phase: 4.4, rough: 0.25, metal: 0.14 },
-      { color: 0xe8e2f8, pos: [-1.4, -2.25, -2.2], scale: 0.5, speed: 0.78, phase: 5.1, rough: 0.24, metal: 0.08 },
-      { color: 0xfbe6ec, pos: [0.35, 1.95, -3.1], scale: 0.45, speed: 0.7, phase: 2.0, rough: 0.2, metal: 0.1 },
+      { color: 0xc7eae4, pos: [-3.85, 1.85, -1.2], scale: 0.72, speed: 0.75, phase: 0.2, rough: 0.25, metal: 0.06 },
+      { color: 0xfaf5eb, pos: [3.95, 2.1, -1.6], scale: 0.82, speed: 0.62, phase: 1.4, rough: 0.2, metal: 0.12 },
+      { color: 0xd1f8ff, pos: [4.35, -1.35, -0.9], scale: 0.64, speed: 0.84, phase: 2.5, rough: 0.28, metal: 0.05 },
+      { color: 0xf4e3be, pos: [-4.25, -1.55, -1.8], scale: 0.68, speed: 0.68, phase: 3.7, rough: 0.22, metal: 0.18 },
+      { color: 0x8ac4bb, pos: [1.55, 2.55, -2.4], scale: 0.54, speed: 0.9, phase: 4.4, rough: 0.25, metal: 0.14 },
+      { color: 0xe2f4f6, pos: [-1.4, -2.25, -2.2], scale: 0.5, speed: 0.78, phase: 5.1, rough: 0.24, metal: 0.08 },
+      { color: 0xfff9ee, pos: [0.35, 1.95, -3.1], scale: 0.45, speed: 0.7, phase: 2.0, rough: 0.2, metal: 0.1 },
     ];
 
     const clusterGroup = new THREE.Group();

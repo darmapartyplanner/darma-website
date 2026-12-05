@@ -4,46 +4,46 @@
    ========================================================================== */
 
 :root {
-  /* Surfaces */
-  --bg-cream: #fff9f2;
-  --bg-white: #ffffff;
-  --bg-blush: #fdf0f3;
-  --bg-peach: #fff0e6;
-  --bg-plum: #3a2a4a;
-  --bg-plum-deep: #2e203b;
+  /* Surfaces — Unified Mint-Teal Stitch Palette */
+  --bg-cream: #F8FAF8;
+  --bg-white: #FFFFFF;
+  --bg-blush: #E9F3EF;
+  --bg-peach: #E1EFEA;
+  --bg-plum: #2A635B;
+  --bg-plum-deep: #184740;
 
   /* Pastel Card Tints */
-  --tint-pink: #fceef2;
-  --tint-pink-hover: #f8dfe7;
-  --tint-yellow: #fef8d8;
-  --tint-yellow-hover: #fbf0bc;
-  --tint-lavender: #edeafd;
-  --tint-lavender-hover: #e1dcfa;
-  --tint-peach: #fdefe6;
-  --tint-peach-hover: #fae2d3;
+  --tint-pink: #E2F4F6;
+  --tint-pink-hover: #D1F8FF;
+  --tint-yellow: #E4F2EE;
+  --tint-yellow-hover: #D1E2DC;
+  --tint-lavender: #EBF0F2;
+  --tint-lavender-hover: #DBE5E1;
+  --tint-peach: #FDF6E7;
+  --tint-peach-hover: #F7EAD0;
 
   /* Typography & Ink */
-  --ink-primary: #2b1e38;
-  --ink-secondary: #5e506b;
-  --ink-muted: #736580;
-  --ink-on-plum: #fcf9ff;
-  --ink-on-plum-muted: #d7cde3;
+  --ink-primary: #184740;
+  --ink-secondary: #3B635C;
+  --ink-muted: #537670;
+  --ink-on-plum: #FFFFFF;
+  --ink-on-plum-muted: #E2FFF8;
 
   /* Accents */
-  --accent-rose: #a85f76;
-  --accent-gold: #8c6a2d;
-  --accent-plum: #3a2a4a;
-  --accent-plum-hover: #4d3863;
-  --accent-wa: #17784a;
-  --accent-wa-hover: #12613b;
-  --accent-error: #b3261e;
+  --accent-rose: #006874;
+  --accent-gold: #447C73;
+  --accent-plum: #2A635B;
+  --accent-plum-hover: #1E4D47;
+  --accent-wa: #15803D;
+  --accent-wa-hover: #116932;
+  --accent-error: #BA1A1A;
 
   /* Borders & Shadows */
-  --border-subtle: rgba(58, 42, 74, 0.1);
-  --border-input: #756882;
-  --shadow-sm: 0 2px 10px rgba(43, 30, 56, 0.05);
-  --shadow-md: 0 12px 32px rgba(43, 30, 56, 0.08);
-  --shadow-lg: 0 20px 48px rgba(43, 30, 56, 0.12);
+  --border-subtle: rgba(24, 71, 64, 0.14);
+  --border-input: #707976;
+  --shadow-sm: 0 2px 10px rgba(24, 71, 64, 0.05);
+  --shadow-md: 0 12px 32px rgba(24, 71, 64, 0.08);
+  --shadow-lg: 0 20px 48px rgba(24, 71, 64, 0.12);
 
   /* Fonts */
   --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
@@ -418,7 +418,7 @@ a {
   position: sticky;
   inset-block-start: 0;
   z-index: 100;
-  background-color: rgba(255, 249, 242, 0.93);
+  background-color: rgba(248, 250, 248, 0.93);
   backdrop-filter: blur(12px);
   border-block-end: 1px solid var(--border-subtle);
 }
@@ -571,8 +571,8 @@ a {
   overflow: clip;
   padding-block: clamp(3rem, 6vw, 5.25rem) clamp(3.5rem, 6vw, 5.5rem);
   background:
-    radial-gradient(circle at 82% 18%, #fdecef 0%, rgba(253, 236, 239, 0) 48%),
-    radial-gradient(circle at 15% 85%, #fdf2e9 0%, rgba(253, 242, 233, 0) 45%),
+    radial-gradient(circle at 82% 18%, #D1F8FF 0%, rgba(209, 248, 255, 0) 48%),
+    radial-gradient(circle at 15% 85%, #E9F3EF 0%, rgba(233, 243, 239, 0) 45%),
     var(--bg-cream);
 }
 
@@ -959,22 +959,22 @@ a {
 
 .badge-pill--pink {
   background-color: var(--tint-pink);
-  color: var(--accent-rose);
+  color: #004F58;
 }
 
 .badge-pill--lavender {
   background-color: var(--tint-lavender);
-  color: #54428e;
+  color: #2A635B;
 }
 
 .badge-pill--yellow {
   background-color: var(--tint-yellow);
-  color: #7d5f1c;
+  color: #184740;
 }
 
 .badge-pill--peach {
   background-color: var(--tint-peach);
-  color: #8f4c30;
+  color: #447C73;
 }
 
 .package-card__title {
@@ -1289,7 +1289,7 @@ a {
 }
 
 .venues-banner .eyebrow {
-  color: #e4b8c7;
+  color: #D1F8FF;
 }
 
 .venues-banner .section-title {
@@ -1590,7 +1590,7 @@ a {
 
 .consult-section {
   padding-block: var(--section-py);
-  background: linear-gradient(115deg, #f1eafd 0%, #f7edf8 52%, #fdf0ed 100%);
+  background: linear-gradient(115deg, #E2F4F6 0%, #E9F3EF 52%, #FDF6E7 100%);
 }
 
 .consult-grid {
@@ -2558,8 +2558,8 @@ dialog.detail-dialog {
 .owner-card {
   padding: 1.75rem;
   border-radius: var(--radius-lg);
-  background: linear-gradient(145deg, #fff9f2 0%, #fdf0f3 100%);
-  border: 1px solid rgba(168, 95, 118, 0.16);
+  background: linear-gradient(145deg, #F8FAF8 0%, #E9F3EF 100%);
+  border: 1px solid #BFC8C5;
   box-shadow: var(--shadow-md);
 }
 
