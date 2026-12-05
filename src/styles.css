@@ -451,12 +451,14 @@ a {
 .brand__text {
   display: inline-flex;
   flex-direction: column;
+  gap: 0.14rem;
 }
 
 .brand__name {
   font-family: var(--font-serif);
   font-size: 1.3rem;
   font-weight: 700;
+  line-height: 1.25;
   letter-spacing: -0.02em;
   color: var(--ink-primary);
 }
@@ -1007,7 +1009,7 @@ a {
   color: var(--ink-muted);
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1220px) {
   .packages-grid,
   .packages-grid--three {
     grid-template-columns: repeat(2, 1fr);
@@ -1085,6 +1087,8 @@ a {
 }
 
 .select-control {
+  -webkit-appearance: none;
+  -moz-appearance: none;
   appearance: none;
   font: inherit;
   font-size: max(1rem, 1em);
@@ -1098,6 +1102,9 @@ a {
   background-repeat: no-repeat;
   background-position: right 0.85rem center;
   cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .filter-reset {
@@ -1974,7 +1981,7 @@ dialog.brief-dialog {
    ========================================================================== */
 
 .site-footer {
-  padding-block: 3.75rem 2.25rem;
+  padding-block: 3.75rem 5rem;
   background-color: var(--bg-plum-deep);
   color: var(--ink-on-plum-muted);
 }
@@ -2308,7 +2315,24 @@ dialog.brief-dialog {
 .package-card__actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0.55rem;
+  gap: 0.5rem;
+}
+
+.package-card__actions .btn {
+  white-space: nowrap;
+  padding-inline: 0.65rem;
+  font-size: 0.78rem;
+}
+
+.testimonial-card__cap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.testimonial-card__loc {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
 }
 
 /* Package Detail Dialog */
@@ -4776,6 +4800,7 @@ dialog.detail-dialog {
 }
 
 .admin-portal-wrap .m-circle-icon-btn {
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -5521,6 +5546,18 @@ dialog.detail-dialog {
 /* ==========================================================================
    DESKTOP ADMIN WORKSPACE (Stitch Tambah Paket Website > 900px)
    ========================================================================== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .admin-desk-shell {
   display: none;
 }
@@ -5538,6 +5575,10 @@ dialog.detail-dialog {
   }
 
   .admin-desk-sidebar {
+    position: sticky;
+    inset-block-start: 0;
+    block-size: 100dvh;
+    overflow-y: auto;
     inline-size: 16rem;
     flex-shrink: 0;
     background: #FFFFFF;
@@ -6608,5 +6649,58 @@ dialog.detail-dialog {
 
   .admin-desk-pkg-link:hover {
     text-decoration: underline;
+  }
+}
+
+/* Tablet Landscape & Compact Laptop Webview (901px - 1180px) */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .admin-desk-sidebar {
+    inline-size: 13.75rem;
+    padding: 1.25rem 1rem;
+  }
+
+  .admin-desk-header {
+    padding: 1.125rem 1.25rem;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-desk-header__actions {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .admin-desk-search {
+    flex: 1;
+    inline-size: auto;
+    min-inline-size: 14rem;
+    max-inline-size: 22rem;
+  }
+
+  .admin-desk-main {
+    padding: 1.25rem;
+  }
+
+  .admin-desk-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .admin-desk-col-left,
+  .admin-desk-col-right {
+    grid-column: span 1;
+  }
+
+  .admin-desk-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-desk-pkg-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-desk-table th,
+  .admin-desk-table td {
+    padding: 0.75rem 0.65rem;
   }
 }

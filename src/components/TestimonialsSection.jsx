@@ -44,9 +44,9 @@ export default function TestimonialsSection() {
                   <p>“{item.quote}”</p>
                 </blockquote>
               </div>
-              <figcaption>
+              <figcaption className="testimonial-card__cap">
                 <span className="testimonial-card__author">{item.author}</span>
-                {item.location}
+                <span className="testimonial-card__loc">{item.location}</span>
               </figcaption>
             </motion.figure>
           ))}
