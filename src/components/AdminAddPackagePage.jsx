@@ -25,7 +25,13 @@ const DEFAULT_INCLUDES = [
   "Pasang & Bongkar Area Kota Padang",
 ];
 
-export default function AdminAddPackagePage({ onBack, onSavePackage }) {
+export default function AdminAddPackagePage({
+  customPackages = [],
+  onBack,
+  onSavePackage,
+  onDeletePackage,
+  onLogout,
+}) {
   const [photos, setPhotos] = useState([null, null, null, null]);
   const [nama, setNama] = useState("");
   const [kategori, setKategori] = useState(CATEGORY_OPTIONS[0].value);
@@ -134,12 +140,22 @@ export default function AdminAddPackagePage({ onBack, onSavePackage }) {
 
         <h1 className="m-ctx-header__title">Tambah Paket Baru</h1>
 
-        <span className="m-circle-icon-btn m-circle-icon-btn--teal" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <rect x="3" y="8" width="18" height="12" rx="2" />
-            <path d="M12 8v12M3 12h18" />
-          </svg>
-        </span>
+        {onLogout ? (
+          <button
+            type="button"
+            className="m-admin-logout-btn"
+            onClick={onLogout}
+          >
+            Keluar
+          </button>
+        ) : (
+          <span className="m-circle-icon-btn m-circle-icon-btn--teal" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <rect x="3" y="8" width="18" height="12" rx="2" />
+              <path d="M12 8v12M3 12h18" />
+            </svg>
+          </span>
+        )}
       </header>
 
       <form id="paket-form" className="m-admin-form" onSubmit={handleSubmit}>
@@ -359,6 +375,33 @@ export default function AdminAddPackagePage({ onBack, onSavePackage }) {
             </svg>
             <span>Paket berhasil disimpan ke katalog!</span>
           </div>
+        )}
+
+        {customPackages.length > 0 && (
+          <section aria-label="Paket tambahan tersimpan" className="m-admin-card">
+            <div className="m-section-head">
+              <h2 className="m-admin-card__title">Paket Ditambahkan ({customPackages.length})</h2>
+            </div>
+            <div className="m-include-list">
+              {customPackages.map((cp) => (
+                <div key={cp.id} className="m-include-item">
+                  <div className="m-include-item__left">
+                    <span>
+                      <strong>{cp.title}</strong> • {cp.price}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    aria-label={`Hapus ${cp.title}`}
+                    className="m-include-remove"
+                    onClick={() => onDeletePackage?.(cp.id)}
+                  >
+                    ✕
+                  </button>
+                </div>
+              ))}
+            </div>
+          </section>
         )}
       </form>
 

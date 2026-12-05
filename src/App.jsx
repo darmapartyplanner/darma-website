@@ -20,10 +20,29 @@ import MobileHomeShell from "./components/MobileHomeShell";
 import MobileDetailPage from "./components/MobileDetailPage";
 import MobileAboutPage from "./components/MobileAboutPage";
 import AdminAddPackagePage from "./components/AdminAddPackagePage";
+import AdminLoginPage from "./components/AdminLoginPage";
 import { PACKAGES } from "./data/content";
 
 const FAV_STORAGE_KEY = "darma_fav_packages_v1";
 const CUSTOM_PKG_KEY = "darma_custom_packages_v1";
+const ADMIN_AUTH_KEY = "darma_admin_auth_v1";
+
+function isAdminPath() {
+  if (typeof window === "undefined") return false;
+  const p = window.location.pathname.replace(/\/+$/, "");
+  return p === "/admin" || window.location.hash === "#/admin";
+}
+
+function loadAdminAuth() {
+  try {
+    return (
+      window.localStorage.getItem(ADMIN_AUTH_KEY) === "1" ||
+      window.sessionStorage.getItem(ADMIN_AUTH_KEY) === "1"
+    );
+  } catch {
+    return false;
+  }
+}
 
 function loadFavorites() {
   try {
@@ -59,6 +78,74 @@ export default function App() {
   const [detailPkg, setDetailPkg] = useState(null);
   const [favorites, setFavorites] = useState(loadFavorites);
   const [customPackages, setCustomPackages] = useState(loadCustomPackages);
+  const [inAdminRoute, setInAdminRoute] = useState(isAdminPath);
+  const [adminAuthed, setAdminAuthed] = useState(loadAdminAuth);
+
+  useEffect(() => {
+    const onPopState = () => setInAdminRoute(isAdminPath());
+    window.addEventListener("popstate", onPopState);
+    window.addEventListener("hashchange", onPopState);
+    return () => {
+      window.removeEventListener("popstate", onPopState);
+      window.removeEventListener("hashchange", onPopState);
+    };
+  }, []);
+
+  const enterAdminRoute = () => {
+    try {
+      window.history.pushState({}, "", "/admin");
+    } catch {
+      window.location.hash = "#/admin";
+    }
+    setInAdminRoute(true);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  };
+
+  const exitAdminRoute = () => {
+    try {
+      window.history.pushState({}, "", "/");
+    } catch {
+      window.location.hash = "";
+    }
+    setInAdminRoute(false);
+    setMobilePage("home");
+    window.scrollTo({ top: 0, behavior: "instant" });
+  };
+
+  const handleAdminLoginSuccess = ({ rememberMe }) => {
+    setAdminAuthed(true);
+    try {
+      if (rememberMe) {
+        window.localStorage.setItem(ADMIN_AUTH_KEY, "1");
+      } else {
+        window.sessionStorage.setItem(ADMIN_AUTH_KEY, "1");
+      }
+    } catch {
+      // ignore
+    }
+  };
+
+  const handleAdminLogout = () => {
+    setAdminAuthed(false);
+    try {
+      window.localStorage.removeItem(ADMIN_AUTH_KEY);
+      window.sessionStorage.removeItem(ADMIN_AUTH_KEY);
+    } catch {
+      // ignore
+    }
+  };
+
+  const handleDeleteCustomPackage = (pkgId) => {
+    setCustomPackages((prev) => {
+      const next = prev.filter((p) => p.id !== pkgId);
+      try {
+        window.localStorage.setItem(CUSTOM_PKG_KEY, JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  };
 
   const allPackages = [
     ...customPackages.filter((p) => p.published !== false),
@@ -177,6 +264,30 @@ export default function App() {
     </header>
   );
 
+  if (inAdminRoute) {
+    return (
+      <MotionConfig reducedMotion="user">
+        <NetworkBanner />
+        {!adminAuthed ? (
+          <AdminLoginPage
+            onLoginSuccess={handleAdminLoginSuccess}
+            onBackToCatalog={exitAdminRoute}
+          />
+        ) : (
+          <div className="admin-portal-wrap">
+            <AdminAddPackagePage
+              customPackages={customPackages}
+              onBack={exitAdminRoute}
+              onSavePackage={handleSaveCustomPackage}
+              onDeletePackage={handleDeleteCustomPackage}
+              onLogout={handleAdminLogout}
+            />
+          </div>
+        )}
+      </MotionConfig>
+    );
+  }
+
   return (
     <MotionConfig reducedMotion="user">
       <SplashOverlay />
@@ -228,14 +339,7 @@ export default function App() {
             {mobilePage === "tentang" && (
               <MobileAboutPage
                 onBack={() => navigateMobilePage("home")}
-                onOpenAdmin={() => navigateMobilePage("admin")}
-              />
-            )}
-
-            {mobilePage === "admin" && (
-              <AdminAddPackagePage
-                onBack={() => navigateMobilePage("tentang")}
-                onSavePackage={handleSaveCustomPackage}
+                onOpenAdmin={enterAdminRoute}
               />
             )}
 
@@ -256,7 +360,10 @@ export default function App() {
               selectedMoment={selectedMoment}
               onSelectMoment={handleSelectMomentCard}
             />
-            <PackagesSection onPickPackage={handlePickPackage} />
+            <PackagesSection
+              packages={allPackages}
+              onPickPackage={handlePickPackage}
+            />
             <GallerySection
               selectedMoment={selectedMoment}
               selectedVenue={selectedVenue}

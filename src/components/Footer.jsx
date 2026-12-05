@@ -54,6 +54,9 @@ export default function Footer() {
                 <li>
                   <a href="#faq">Pertanyaan Umum</a>
                 </li>
+                <li>
+                  <a href="/admin">Portal Admin</a>
+                </li>
               </ul>
             </div>
           </div>
