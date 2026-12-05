@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { MotionConfig } from "framer-motion";
+import SplashOverlay from "./components/SplashOverlay";
 import NetworkBanner from "./components/NetworkBanner";
 import Navbar from "./components/Navbar";
 import HeroSection from "./components/HeroSection";
@@ -8,11 +9,13 @@ import MomentsSection from "./components/MomentsSection";
 import PackagesSection from "./components/PackagesSection";
 import GallerySection from "./components/GallerySection";
 import VenuesBanner from "./components/VenuesBanner";
+import AboutSection from "./components/AboutSection";
 import TestimonialsSection from "./components/TestimonialsSection";
 import StepsSection from "./components/StepsSection";
 import FaqSection from "./components/FaqSection";
 import ConsultSection from "./components/ConsultSection";
 import Footer from "./components/Footer";
+import MobileBottomNav from "./components/MobileBottomNav";
 
 export default function App() {
   const [selectedMoment, setSelectedMoment] = useState("all");
@@ -49,9 +52,9 @@ export default function App() {
 
   const handleInquireConcept = ({ concept, moment }) => {
     setConsultPrefill({
-      packageOption: "Konsep Custom sesuai Moodboard",
+      packageOption: "Tema Custom sesuai Galeri / Referensi",
       moment,
-      notes: `Tertarik dengan konsep galeri: "${concept}". Mohon info ketersediaan jadwal & pricelist untuk ruangan kami.`,
+      notes: `Tertarik dengan tema galeri: "${concept}". Mohon info jadwal & kisaran harga.`,
       ts: Date.now(),
     });
     scrollToConsultAndFocus();
@@ -59,6 +62,8 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <SplashOverlay />
+
       <a href="#konten-utama" className="skip-link">
         Langsung ke konten utama
       </a>
@@ -83,6 +88,7 @@ export default function App() {
           onInquireConcept={handleInquireConcept}
         />
         <VenuesBanner />
+        <AboutSection />
         <TestimonialsSection />
         <StepsSection />
         <FaqSection />
@@ -90,6 +96,7 @@ export default function App() {
       </main>
 
       <Footer />
+      <MobileBottomNav />
     </MotionConfig>
   );
 }

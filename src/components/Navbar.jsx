@@ -7,7 +7,8 @@ const NAV_ITEMS = [
   { id: "kategori", label: "Kategori" },
   { id: "paket", label: "Paket" },
   { id: "galeri", label: "Galeri" },
-  { id: "booking", label: "Cara Booking" },
+  { id: "tentang", label: "Tentang" },
+  { id: "booking", label: "Booking" },
   { id: "faq", label: "FAQ" },
 ];
 
@@ -56,8 +57,17 @@ export default function Navbar() {
     <header className="site-header">
       <div className="container header-inner">
         <a href="#" className="brand" aria-label="Darma Party Planner — Beranda">
-          <span className="brand__name">Darma Party</span>
-          <span className="brand__sub">Padang • Est. 2015</span>
+          <img
+            src="/images/stitch-owner-hero.jpg"
+            alt=""
+            className="brand__crest"
+            width="36"
+            height="36"
+          />
+          <span className="brand__text">
+            <span className="brand__name">Darma Party</span>
+            <span className="brand__sub">Padang • Est. 2015</span>
+          </span>
         </a>
 
         <nav
