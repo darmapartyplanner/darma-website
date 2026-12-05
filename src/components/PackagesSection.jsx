@@ -16,7 +16,11 @@ function loadFavorites() {
   }
 }
 
-export default function PackagesSection({ packages = PACKAGES, onPickPackage }) {
+export default function PackagesSection({
+  packages = PACKAGES,
+  onPickPackage,
+  onOpenDetail,
+}) {
   const [activeChip, setActiveChip] = useState("Semua");
   const [searchQuery, setSearchQuery] = useState("");
   const [favorites, setFavorites] = useState(loadFavorites);
@@ -192,7 +196,9 @@ export default function PackagesSection({ packages = PACKAGES, onPickPackage }) 
                         <button
                           type="button"
                           className="btn btn--outline btn--sm"
-                          onClick={() => setDetailPkg(pkg)}
+                          onClick={() =>
+                            onOpenDetail ? onOpenDetail(pkg) : setDetailPkg(pkg)
+                          }
                         >
                           Detail Paket
                         </button>
@@ -237,13 +243,15 @@ export default function PackagesSection({ packages = PACKAGES, onPickPackage }) 
         )}
       </div>
 
-      <PackageDetailDialog
-        pkg={detailPkg}
-        isFavorite={detailPkg ? favorites.includes(detailPkg.id) : false}
-        onToggleFavorite={toggleFavorite}
-        onClose={() => setDetailPkg(null)}
-        onBookForm={onPickPackage}
-      />
+      {!onOpenDetail && (
+        <PackageDetailDialog
+          pkg={detailPkg}
+          isFavorite={detailPkg ? favorites.includes(detailPkg.id) : false}
+          onToggleFavorite={toggleFavorite}
+          onClose={() => setDetailPkg(null)}
+          onBookForm={onPickPackage}
+        />
+      )}
     </section>
   );
 }

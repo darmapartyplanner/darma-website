@@ -309,7 +309,11 @@ export default function App() {
             {mobilePage === "paket" && (
               <div className="stitch-mobile-page">
                 {renderMobileSubHeader("Paket & Booking")}
-                <PackagesSection packages={allPackages} onPickPackage={handlePickPackage} />
+                <PackagesSection
+                  packages={allPackages}
+                  onPickPackage={handlePickPackage}
+                  onOpenDetail={openMobileDetail}
+                />
                 <StepsSection />
                 <ConsultSection prefill={consultPrefill} nameInputRef={nameInputRef} />
               </div>
