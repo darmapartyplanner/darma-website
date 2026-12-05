@@ -125,9 +125,13 @@ export default function AdminAddPackagePage({
     }
     return {
       name: "Kak Darma",
+      role: "Owner & Lead Decorator",
       email: "gagadarma@darmapartyplanner.com",
       wa: "0812-6851-2796",
+      brand: "Darma Party Planner",
       city: "Kota Padang, Sumatera Barat",
+      ig: "@darmapartyplanner",
+      web: "darmapartyplanner.com",
       avatar: "/images/stitch-owner-avatar.jpg",
     };
   });
@@ -1237,18 +1241,22 @@ export default function AdminAddPackagePage({
           </nav>
         </div>
 
-        <div className="admin-desk-owner">
+        <button
+          type="button"
+          className={`admin-desk-owner ${deskTab === "profile" ? "is-active" : ""}`}
+          onClick={() => setDeskTab("profile")}
+        >
           <img
-            src="/images/stitch-owner-avatar.jpg"
+            src={adminProfile.avatar}
             alt="Kak Darma — Owner"
             width="40"
             height="40"
           />
           <div>
-            <strong>Kak Darma</strong>
-            <span>Owner • Est. 2015</span>
+            <strong>{adminProfile.name || "Kak Darma"}</strong>
+            <span>Profil Admin</span>
           </div>
-        </div>
+        </button>
       </aside>
 
       <div className="admin-desk-workspace">
@@ -1272,6 +1280,8 @@ export default function AdminAddPackagePage({
                   ? "Tambah Paket Baru"
                   : deskTab === "booking"
                   ? "Jadwal Booking"
+                  : deskTab === "profile"
+                  ? "Profil & Pengaturan Admin"
                   : "Kelola Paket Dekorasi"}
               </h1>
               <p>
@@ -1281,6 +1291,8 @@ export default function AdminAddPackagePage({
                   ? "Lengkapi foto, harga, dan rincian dekorasi untuk katalog Kota Padang"
                   : deskTab === "booking"
                   ? "Kelola agenda pemasangan dekorasi, status DP, dan pembagian tim area Kota Padang"
+                  : deskTab === "profile"
+                  ? "Kelola data akun owner, kontak WhatsApp resmi, dan keamanan login dashboard"
                   : "Atur harga mulai, foto utama, dan status tampil paket di katalog Kota Padang"}
               </p>
             </div>
@@ -1374,25 +1386,226 @@ export default function AdminAddPackagePage({
               </button>
             </div>
           )}
-        </header>
 
-        <main className="admin-desk-main">
-          {savedToast && (
-            <div className="admin-desk-toast" role="status">
-              <div className="admin-desk-toast__msg">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                  <circle cx="12" cy="12" r="10" />
-                  <path d="m9 12 2 2 4-4" />
-                </svg>
-                <span>Paket baru berhasil disimpan dan tampil di katalog Darma Party Planner!</span>
-              </div>
-              <button type="button" onClick={onBack}>
-                Lihat Katalog
+          {deskTab === "profile" && (
+            <div className="admin-desk-header__actions">
+              {onLogout && (
+                <button
+                  type="button"
+                  className="admin-desk-btn-ghost"
+                  onClick={onLogout}
+                >
+                  Keluar
+                </button>
+              )}
+              <button
+                type="submit"
+                form="profile-form-desk"
+                className="admin-desk-btn-primary"
+              >
+                <span>Simpan Perubahan</span>
               </button>
             </div>
           )}
+        </header>
 
-          {deskTab === "dashboard" ? (
+        <main className="admin-desk-main">
+          {deskTab === "profile" ? (
+            <div className="admin-desk-booking-wrap">
+              {profileToast && (
+                <div className="admin-desk-toast" role="status">
+                  <div className="admin-desk-toast__msg">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10" />
+                      <path d="m9 12 2 2 4-4" />
+                    </svg>
+                    <span>Perubahan profil admin berhasil disimpan!</span>
+                  </div>
+                </div>
+              )}
+
+              <form id="profile-form-desk" className="admin-desk-grid" onSubmit={handleProfileSave}>
+                {/* Left 5 Cols */}
+                <div className="admin-desk-col-right">
+                  <section className="admin-desk-prof-card" aria-label="Identitas owner">
+                    <img
+                      src={adminProfile.avatar}
+                      alt="Kak Darma — Owner Darma Party Planner"
+                      width="96"
+                      height="96"
+                      className="admin-desk-prof-avatar"
+                    />
+                    <div className="admin-desk-prof-meta">
+                      <h2>{adminProfile.name || "Kak Darma"}</h2>
+                      <span className="is-role">
+                        {adminProfile.role || "Owner & Lead Decorator"} • Est. 2015
+                      </span>
+                      <span className="is-city">
+                        {adminProfile.city || "Kota Padang, Sumatera Barat"}
+                      </span>
+                    </div>
+                    <label className="admin-desk-btn-ghost" style={{ cursor: "pointer" }}>
+                      <span>Ganti Foto Profil</span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        className="sr-only"
+                        onChange={(e) => handleProfileAvatarChange(e.target.files?.[0])}
+                      />
+                    </label>
+                  </section>
+
+                  <section className="admin-desk-card" aria-label="Keamanan akun">
+                    <div className="admin-desk-card__head">
+                      <h2>Keamanan Akun</h2>
+                    </div>
+
+                    <div className="admin-desk-field">
+                      <label htmlFor="desk-old-pwd">Kata Sandi Saat Ini</label>
+                      <input id="desk-old-pwd" type="password" placeholder="••••••••" />
+                    </div>
+
+                    <div className="admin-desk-field">
+                      <label htmlFor="desk-new-pwd">Kata Sandi Baru</label>
+                      <input id="desk-new-pwd" type="password" placeholder="Minimal 8 karakter" />
+                    </div>
+                  </section>
+                </div>
+
+                {/* Right 7 Cols */}
+                <div className="admin-desk-col-left">
+                  <section className="admin-desk-card" aria-label="Informasi akun admin">
+                    <div className="admin-desk-card__head">
+                      <h2>Informasi Akun</h2>
+                    </div>
+
+                    <div className="admin-desk-field-row">
+                      <div className="admin-desk-field">
+                        <label htmlFor="desk-prof-nama">Nama Lengkap</label>
+                        <input
+                          id="desk-prof-nama"
+                          type="text"
+                          value={adminProfile.name}
+                          onChange={(e) =>
+                            setAdminProfile((prev) => ({ ...prev, name: e.target.value }))
+                          }
+                        />
+                      </div>
+                      <div className="admin-desk-field">
+                        <label htmlFor="desk-prof-role">Peran</label>
+                        <input
+                          id="desk-prof-role"
+                          type="text"
+                          value={adminProfile.role || "Owner & Lead Decorator"}
+                          onChange={(e) =>
+                            setAdminProfile((prev) => ({ ...prev, role: e.target.value }))
+                          }
+                        />
+                      </div>
+                    </div>
+
+                    <div className="admin-desk-field-row">
+                      <div className="admin-desk-field">
+                        <label htmlFor="desk-prof-email">Email Login Admin</label>
+                        <input
+                          id="desk-prof-email"
+                          type="email"
+                          value={adminProfile.email}
+                          onChange={(e) =>
+                            setAdminProfile((prev) => ({ ...prev, email: e.target.value }))
+                          }
+                        />
+                      </div>
+                      <div className="admin-desk-field">
+                        <label htmlFor="desk-prof-wa">WhatsApp Bisnis</label>
+                        <input
+                          id="desk-prof-wa"
+                          type="text"
+                          value={adminProfile.wa}
+                          onChange={(e) =>
+                            setAdminProfile((prev) => ({ ...prev, wa: e.target.value }))
+                          }
+                        />
+                      </div>
+                    </div>
+                  </section>
+
+                  <section className="admin-desk-card" aria-label="Profil usaha Darma Party Planner">
+                    <div className="admin-desk-card__head">
+                      <h2>Profil Usaha &amp; Area Layanan</h2>
+                    </div>
+
+                    <div className="admin-desk-field-row">
+                      <div className="admin-desk-field">
+                        <label htmlFor="desk-biz-name">Nama Brand</label>
+                        <input
+                          id="desk-biz-name"
+                          type="text"
+                          value={adminProfile.brand || "Darma Party Planner"}
+                          onChange={(e) =>
+                            setAdminProfile((prev) => ({ ...prev, brand: e.target.value }))
+                          }
+                        />
+                      </div>
+                      <div className="admin-desk-field">
+                        <label htmlFor="desk-biz-city">Area Layanan</label>
+                        <input
+                          id="desk-biz-city"
+                          type="text"
+                          value={adminProfile.city}
+                          onChange={(e) =>
+                            setAdminProfile((prev) => ({ ...prev, city: e.target.value }))
+                          }
+                        />
+                      </div>
+                    </div>
+
+                    <div className="admin-desk-field-row">
+                      <div className="admin-desk-field">
+                        <label htmlFor="desk-biz-ig">Instagram</label>
+                        <input
+                          id="desk-biz-ig"
+                          type="text"
+                          value={adminProfile.ig || "@darmapartyplanner"}
+                          onChange={(e) =>
+                            setAdminProfile((prev) => ({ ...prev, ig: e.target.value }))
+                          }
+                        />
+                      </div>
+                      <div className="admin-desk-field">
+                        <label htmlFor="desk-biz-web">Website Resmi</label>
+                        <input
+                          id="desk-biz-web"
+                          type="text"
+                          value={adminProfile.web || "darmapartyplanner.com"}
+                          onChange={(e) =>
+                            setAdminProfile((prev) => ({ ...prev, web: e.target.value }))
+                          }
+                        />
+                      </div>
+                    </div>
+                  </section>
+                </div>
+              </form>
+            </div>
+          ) : (
+            <>
+              {savedToast && (
+                <div className="admin-desk-toast" role="status">
+                  <div className="admin-desk-toast__msg">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10" />
+                      <path d="m9 12 2 2 4-4" />
+                    </svg>
+                    <span>Paket baru berhasil disimpan dan tampil di katalog Darma Party Planner!</span>
+                  </div>
+                  <button type="button" onClick={onBack}>
+                    Lihat Katalog
+                  </button>
+                </div>
+              )}
+
+              {deskTab === "dashboard" ? (
             <div className="admin-desk-booking-wrap">
               <section className="admin-desk-kpi-grid" aria-label="Ringkasan bulan ini">
                 <div className="admin-desk-kpi is-pink">
@@ -1954,6 +2167,8 @@ export default function AdminAddPackagePage({
                 </section>
               </div>
             </form>
+          )}
+            </>
           )}
         </main>
       </div>
