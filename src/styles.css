@@ -66,6 +66,7 @@
 
 html {
   scroll-padding-block-start: 5rem;
+  overflow-x: clip;
   @media (prefers-reduced-motion: no-preference) {
     scroll-behavior: smooth;
   }
@@ -73,12 +74,18 @@ html {
 
 body {
   margin: 0;
+  overflow-x: clip;
+  max-inline-size: 100%;
   font-family: var(--font-sans);
   font-size: 1rem;
   line-height: 1.6;
   color: var(--ink-primary);
   background-color: var(--bg-cream);
   -webkit-font-smoothing: antialiased;
+}
+
+main {
+  overflow-x: clip;
 }
 
 /* Typographic Legibility Enhancements */
@@ -2520,7 +2527,7 @@ dialog.detail-dialog {
 
 .about-metrics {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.75rem;
   margin: 1.5rem 0 0;
   padding: 0;
@@ -2715,7 +2722,9 @@ dialog.detail-dialog {
   .stitch-mobile-shell {
     display: block;
     max-inline-size: 28rem;
+    inline-size: 100%;
     margin-inline: auto;
+    overflow-x: clip;
     background: #F8FAF8;
     color: #184740;
     padding-block-end: 1.5rem;
@@ -2789,6 +2798,13 @@ dialog.detail-dialog {
     flex-direction: column;
     gap: 1.5rem;
     padding-inline: 1rem;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  .m-main > * {
+    min-inline-size: 0;
+    max-inline-size: 100%;
   }
 
   .m-search-row {
@@ -3038,7 +3054,9 @@ dialog.detail-dialog {
   .m-chips-scroll {
     display: flex;
     gap: 0.45rem;
+    max-inline-size: 100%;
     overflow-x: auto;
+    overscroll-behavior-x: contain;
     padding-block-end: 0.35rem;
     margin-block-end: 0.85rem;
     scrollbar-width: none;
