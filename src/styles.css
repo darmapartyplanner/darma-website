@@ -4263,6 +4263,25 @@ dialog.detail-dialog {
   gap: 0.6rem;
 }
 
+.m-verified-chip {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: #D1F8FF;
+  color: #004F58;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.m-verified-chip svg {
+  inline-size: 0.9rem;
+  block-size: 0.9rem;
+  flex-shrink: 0;
+}
+
 .admin-login-showcase__title {
   margin: 0;
   font-family: var(--font-serif);

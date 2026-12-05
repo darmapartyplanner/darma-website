@@ -58,7 +58,7 @@ export default function AdminLoginPage({ onLoginSuccess, onBackToCatalog }) {
         <div className="admin-login-showcase">
           <div className="admin-login-showcase__copy">
             <span className="m-verified-chip">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12 2 9.2 4.1 5.7 3.8 5 7.2 2 9l1.3 3.3L2 15.6 5 17.4l.7 3.4 3.5-.3L12 22.6l2.8-2.1 3.5.3.7-3.4 3-1.8-1.3-3.3L22 9l-3-1.8-.7-3.4-3.5.3L12 2Zm-1.1 13.4-3.5-3.5 1.4-1.4 2.1 2.1 4.6-4.6 1.4 1.4-6 6Z" />
               </svg>
               <span>Portal Pengelola Resmi</span>
