@@ -330,7 +330,7 @@ export default function MobileHomeShell({
             className="btn btn--wa btn--sm btn--full"
           >
             <WhatsAppIcon />
-            Cek Tanggal via WA ({WA_DISPLAY})
+            Cek Tanggal via WA
           </a>
         </section>
       </div>
