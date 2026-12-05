@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { IG_HANDLE, WA_DISPLAY } from "../data/content";
+import { IG_HANDLE, WA_DISPLAY, WA_NUMBER } from "../data/content";
 import SmartImage from "./SmartImage";
 
 export default function AdminLoginPage({ onLoginSuccess, onBackToCatalog }) {
@@ -33,13 +33,13 @@ export default function AdminLoginPage({ onLoginSuccess, onBackToCatalog }) {
   const handleForgot = () => {
     setFeedback({
       type: "info",
-      text: `Hubungi Kak Darma via WhatsApp ${WA_DISPLAY} untuk reset akses admin.`,
+      text: `Hubungi Kak Darma (${WA_DISPLAY}) untuk reset akses admin.`,
     });
   };
 
   return (
     <div className="admin-login-layout">
-      {/* Left Brand Showcase Panel */}
+      {/* Desktop Left Brand Showcase Panel */}
       <aside className="admin-login-aside">
         <div className="admin-login-brand">
           <img
@@ -105,9 +105,50 @@ export default function AdminLoginPage({ onLoginSuccess, onBackToCatalog }) {
         </p>
       </aside>
 
-      {/* Right Login Form Panel */}
+      {/* Right Login Form Panel (Adapts to Stitch Mobile Login on <= 900px) */}
       <main className="admin-login-main">
+        {/* Mobile Top Contextual Bar */}
+        <header className="admin-login-mob-header">
+          <button
+            type="button"
+            className="m-circle-icon-btn"
+            aria-label="Kembali ke katalog"
+            onClick={onBackToCatalog}
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+
+          <span className="m-verified-chip">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2 9.2 4.1 5.7 3.8 5 7.2 2 9l1.3 3.3L2 15.6 5 17.4l.7 3.4 3.5-.3L12 22.6l2.8-2.1 3.5.3.7-3.4 3-1.8-1.3-3.3L22 9l-3-1.8-.7-3.4-3.5.3L12 2Zm-1.1 13.4-3.5-3.5 1.4-1.4 2.1 2.1 4.6-4.6 1.4 1.4-6 6Z" />
+            </svg>
+            <span>Portal Admin</span>
+          </span>
+        </header>
+
         <div className="admin-login-box">
+          {/* Mobile Brand & Heading */}
+          <section className="admin-login-mob-brand" aria-label="Identitas admin">
+            <img
+              src="/images/stitch-owner-hero.jpg"
+              alt="Logo Darma Party Planner"
+              width="80"
+              height="80"
+            />
+            <div>
+              <span className="admin-login-eyebrow">
+                Darma Party Planner • Kota Padang
+              </span>
+              <h1 className="admin-login-mob-title">Masuk ke Dashboard</h1>
+              <p className="admin-login-mob-sub">
+                Kelola jadwal dekorasi dan katalog paket acara area Kota Padang.
+              </p>
+            </div>
+          </section>
+
+          {/* Desktop Heading */}
           <div className="admin-login-head">
             <span className="admin-login-eyebrow">Akses Admin</span>
             <h2 className="admin-login-title">Masuk ke Dashboard</h2>
@@ -200,6 +241,7 @@ export default function AdminLoginPage({ onLoginSuccess, onBackToCatalog }) {
             </button>
           </form>
 
+          {/* Desktop Back Link */}
           <div className="admin-login-back">
             <button type="button" onClick={onBackToCatalog}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -209,6 +251,40 @@ export default function AdminLoginPage({ onLoginSuccess, onBackToCatalog }) {
             </button>
           </div>
         </div>
+
+        {/* Mobile Bottom Owner & Catalog Footer */}
+        <footer className="admin-login-mob-footer">
+          <div className="admin-mob-owner-card">
+            <div className="admin-login-figure__owner">
+              <img
+                src="/images/stitch-owner-avatar.jpg"
+                alt="Kak Darma — Owner"
+                width="36"
+                height="36"
+              />
+              <div>
+                <strong>Kak Darma</strong>
+                <span>Owner • Est. 2015</span>
+              </div>
+            </div>
+            <a
+              href={`https://wa.me/${WA_NUMBER}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="admin-mob-help-link"
+            >
+              Bantuan WA
+            </a>
+          </div>
+
+          <button
+            type="button"
+            className="admin-mob-back-link"
+            onClick={onBackToCatalog}
+          >
+            Kembali ke Katalog Pengunjung
+          </button>
+        </footer>
       </main>
     </div>
   );

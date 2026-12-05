@@ -4566,25 +4566,157 @@ dialog.detail-dialog {
   block-size: 1rem;
 }
 
+.admin-login-mob-header,
+.admin-login-mob-brand,
+.admin-login-mob-footer {
+  display: none;
+}
+
 @media (max-width: 900px) {
   .admin-login-layout {
     grid-template-columns: 1fr;
+    min-block-size: 100dvh;
+    background: #F8FAF8;
   }
 
-  .admin-login-aside {
-    grid-column: auto;
-    border-inline-end: 0;
-    border-block-end: 1px solid #BFC8C5;
-    padding: 1.5rem 1rem;
-  }
-
-  .admin-login-figure {
+  .admin-login-aside,
+  .admin-login-head,
+  .admin-login-back {
     display: none;
   }
 
   .admin-login-main {
     grid-column: auto;
-    padding: 1.5rem 1rem 3rem;
+    max-inline-size: 28rem;
+    inline-size: 100%;
+    min-block-size: 100dvh;
+    margin-inline: auto;
+    padding: 1rem;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .admin-login-mob-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .admin-login-mob-header .m-circle-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    border-radius: 50%;
+    border: 1px solid #BFC8C5;
+    background: #FFFFFF;
+    color: #184740;
+    cursor: pointer;
+  }
+
+  .admin-login-mob-header .m-circle-icon-btn svg {
+    inline-size: 1.2rem;
+    block-size: 1.2rem;
+  }
+
+  .admin-login-mob-header .m-verified-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.28rem 0.7rem;
+    border-radius: var(--radius-pill);
+    background: #D1F8FF;
+    color: #004F58;
+    font-size: 0.6875rem;
+    font-weight: 500;
+  }
+
+  .admin-login-mob-header .m-verified-chip svg {
+    inline-size: 0.9rem;
+    block-size: 0.9rem;
+  }
+
+  .admin-login-box {
+    gap: 1.25rem;
+    margin-block: auto;
+  }
+
+  .admin-login-mob-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.75rem;
+  }
+
+  .admin-login-mob-brand img {
+    inline-size: 5rem;
+    block-size: 5rem;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+
+  .admin-login-mob-title {
+    margin: 0.25rem 0 0.2rem;
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #184740;
+  }
+
+  .admin-login-mob-sub {
+    margin: 0 auto;
+    max-inline-size: 20rem;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: #3B635C;
+  }
+
+  .admin-login-card {
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .admin-login-mob-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding-block-start: 0.5rem;
+  }
+
+  .admin-mob-owner-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    border-radius: 0.75rem;
+    background: #E9F3EF;
+    border: 1px solid #BFC8C5;
+  }
+
+  .admin-mob-help-link {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: #006874;
+    white-space: nowrap;
+  }
+
+  .admin-mob-back-link {
+    border: 0;
+    background: transparent;
+    padding: 0.25rem;
+    font: inherit;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    color: #3B635C;
+    text-align: center;
+    cursor: pointer;
   }
 }
 
