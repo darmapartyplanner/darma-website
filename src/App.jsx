@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MotionConfig } from "framer-motion";
 import SplashOverlay from "./components/SplashOverlay";
 import NetworkBanner from "./components/NetworkBanner";
@@ -17,6 +17,18 @@ import ConsultSection from "./components/ConsultSection";
 import Footer from "./components/Footer";
 import MobileBottomNav from "./components/MobileBottomNav";
 import MobileHomeShell from "./components/MobileHomeShell";
+import MobileDetailPage from "./components/MobileDetailPage";
+
+const FAV_STORAGE_KEY = "darma_fav_packages_v1";
+
+function loadFavorites() {
+  try {
+    const raw = window.localStorage.getItem(FAV_STORAGE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+}
 
 export default function App() {
   const [selectedMoment, setSelectedMoment] = useState("all");
@@ -24,9 +36,57 @@ export default function App() {
   const [consultPrefill, setConsultPrefill] = useState(null);
   const nameInputRef = useRef(null);
 
+  const [isMobileView, setIsMobileView] = useState(() =>
+    typeof window !== "undefined"
+      ? window.matchMedia("(max-width: 768px)").matches
+      : false
+  );
+  const [mobilePage, setMobilePage] = useState("home"); // 'home' | 'paket' | 'galeri' | 'tentang' | 'detail'
+  const [prevMobilePage, setPrevMobilePage] = useState("home");
+  const [detailPkg, setDetailPkg] = useState(null);
+  const [favorites, setFavorites] = useState(loadFavorites);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 768px)");
+    const sync = () => setIsMobileView(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(favorites));
+    } catch {
+      // ignore
+    }
+  }, [favorites]);
+
+  const toggleFavorite = (pkgId) => {
+    setFavorites((prev) =>
+      prev.includes(pkgId) ? prev.filter((id) => id !== pkgId) : [...prev, pkgId]
+    );
+  };
+
+  const navigateMobilePage = (page) => {
+    setMobilePage(page);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  };
+
+  const openMobileDetail = (pkg) => {
+    setPrevMobilePage(mobilePage === "detail" ? "home" : mobilePage);
+    setDetailPkg(pkg);
+    setMobilePage("detail");
+    window.scrollTo({ top: 0, behavior: "instant" });
+  };
+
   const handleSelectMomentCard = (momentId) => {
     const next = selectedMoment === momentId ? "all" : momentId;
     setSelectedMoment(next);
+    if (isMobileView) {
+      navigateMobilePage("galeri");
+      return;
+    }
     if (next !== "all") {
       document.getElementById("galeri")?.scrollIntoView({ behavior: "smooth" });
     }
@@ -38,6 +98,14 @@ export default function App() {
   };
 
   const scrollToConsultAndFocus = () => {
+    if (isMobileView) {
+      setMobilePage("paket");
+      window.setTimeout(() => {
+        document.getElementById("konsultasi")?.scrollIntoView({ behavior: "smooth" });
+        nameInputRef.current?.focus();
+      }, 120);
+      return;
+    }
     document.getElementById("konsultasi")?.scrollIntoView({ behavior: "smooth" });
     window.setTimeout(() => nameInputRef.current?.focus(), 450);
   };
@@ -61,6 +129,23 @@ export default function App() {
     scrollToConsultAndFocus();
   };
 
+  const renderMobileSubHeader = (title) => (
+    <header className="m-ctx-header">
+      <button
+        type="button"
+        className="m-circle-icon-btn"
+        aria-label="Kembali ke beranda"
+        onClick={() => navigateMobilePage("home")}
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <path d="m15 18-6-6 6-6" />
+        </svg>
+      </button>
+      <h1 className="m-ctx-header__title">{title}</h1>
+      <span className="m-ctx-header__spacer" aria-hidden="true" />
+    </header>
+  );
+
   return (
     <MotionConfig reducedMotion="user">
       <SplashOverlay />
@@ -70,44 +155,97 @@ export default function App() {
       </a>
 
       <NetworkBanner />
-      <Navbar />
+      {!isMobileView && <Navbar />}
 
       <main id="konten-utama">
-        {/* Mobile-App First Layout from Stitch (visible on <= 768px) */}
-        <MobileHomeShell
-          onPickPackage={handlePickPackage}
-          onSelectMoment={handleSelectMomentCard}
-        />
+        {isMobileView ? (
+          <div className="mobile-pages-root">
+            {mobilePage === "home" && (
+              <MobileHomeShell
+                favorites={favorites}
+                onToggleFavorite={toggleFavorite}
+                onOpenDetail={openMobileDetail}
+                onNavigatePage={navigateMobilePage}
+              />
+            )}
 
-        {/* Desktop Editorial Layout (visible on > 768px) */}
-        <div className="desktop-only-intro">
-          <HeroSection />
-          <StatsStrip />
-          <MomentsSection
-            selectedMoment={selectedMoment}
-            onSelectMoment={handleSelectMomentCard}
-          />
-          <PackagesSection onPickPackage={handlePickPackage} />
-        </div>
+            {mobilePage === "paket" && (
+              <div className="stitch-mobile-page">
+                {renderMobileSubHeader("Paket & Booking")}
+                <PackagesSection onPickPackage={handlePickPackage} />
+                <StepsSection />
+                <ConsultSection prefill={consultPrefill} nameInputRef={nameInputRef} />
+              </div>
+            )}
 
-        <GallerySection
-          selectedMoment={selectedMoment}
-          selectedVenue={selectedVenue}
-          onChangeMoment={setSelectedMoment}
-          onChangeVenue={setSelectedVenue}
-          onResetFilters={handleResetFilters}
-          onInquireConcept={handleInquireConcept}
-        />
-        <VenuesBanner />
-        <AboutSection />
-        <TestimonialsSection />
-        <StepsSection />
-        <FaqSection />
-        <ConsultSection prefill={consultPrefill} nameInputRef={nameInputRef} />
+            {mobilePage === "galeri" && (
+              <div className="stitch-mobile-page">
+                {renderMobileSubHeader("Galeri & Venue")}
+                <GallerySection
+                  selectedMoment={selectedMoment}
+                  selectedVenue={selectedVenue}
+                  onChangeMoment={setSelectedMoment}
+                  onChangeVenue={setSelectedVenue}
+                  onResetFilters={handleResetFilters}
+                  onInquireConcept={handleInquireConcept}
+                />
+                <VenuesBanner />
+              </div>
+            )}
+
+            {mobilePage === "tentang" && (
+              <div className="stitch-mobile-page">
+                {renderMobileSubHeader("Tentang Kami")}
+                <AboutSection />
+                <TestimonialsSection />
+                <FaqSection />
+                <Footer />
+              </div>
+            )}
+
+            {mobilePage === "detail" && (
+              <MobileDetailPage
+                pkg={detailPkg}
+                isFavorite={detailPkg ? favorites.includes(detailPkg.id) : false}
+                onToggleFavorite={toggleFavorite}
+                onBack={() => navigateMobilePage(prevMobilePage)}
+              />
+            )}
+          </div>
+        ) : (
+          <>
+            <HeroSection />
+            <StatsStrip />
+            <MomentsSection
+              selectedMoment={selectedMoment}
+              onSelectMoment={handleSelectMomentCard}
+            />
+            <PackagesSection onPickPackage={handlePickPackage} />
+            <GallerySection
+              selectedMoment={selectedMoment}
+              selectedVenue={selectedVenue}
+              onChangeMoment={setSelectedMoment}
+              onChangeVenue={setSelectedVenue}
+              onResetFilters={handleResetFilters}
+              onInquireConcept={handleInquireConcept}
+            />
+            <VenuesBanner />
+            <AboutSection />
+            <TestimonialsSection />
+            <StepsSection />
+            <FaqSection />
+            <ConsultSection prefill={consultPrefill} nameInputRef={nameInputRef} />
+          </>
+        )}
       </main>
 
-      <Footer />
-      <MobileBottomNav />
+      {!isMobileView && <Footer />}
+      {isMobileView && mobilePage !== "detail" && (
+        <MobileBottomNav
+          activePage={mobilePage}
+          onNavigate={navigateMobilePage}
+        />
+      )}
     </MotionConfig>
   );
 }

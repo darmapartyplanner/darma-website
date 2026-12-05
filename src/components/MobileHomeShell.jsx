@@ -1,10 +1,7 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { MOMENTS, PACKAGES, WA_DISPLAY, WA_NUMBER } from "../data/content";
 import { MomentIcon, WhatsAppIcon } from "./Icons";
-import PackageDetailDialog from "./PackageDetailDialog";
 import SmartImage from "./SmartImage";
-
-const FAV_STORAGE_KEY = "darma_fav_packages_v1";
 
 const MOBILE_CATEGORIES = [
   { id: "Aqiqah & Baby Shower", label: "Aqiqah", chip: "Aqiqah", tint: "pink", icon: "moon" },
@@ -23,21 +20,15 @@ const EXTRA_CATEGORIES = [
 
 const MOBILE_CHIPS = ["Semua", "Aqiqah", "Bridal", "Ultah Anak", "Hotel", "Favorit"];
 
-function loadFavorites() {
-  try {
-    const raw = window.localStorage.getItem(FAV_STORAGE_KEY);
-    return raw ? JSON.parse(raw) : [];
-  } catch {
-    return [];
-  }
-}
-
-export default function MobileHomeShell({ onPickPackage, onSelectMoment }) {
+export default function MobileHomeShell({
+  favorites,
+  onToggleFavorite,
+  onOpenDetail,
+  onNavigatePage,
+}) {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeChip, setActiveChip] = useState("Semua");
   const [showAllCats, setShowAllCats] = useState(false);
-  const [favorites, setFavorites] = useState(loadFavorites);
-  const [detailPkg, setDetailPkg] = useState(null);
   const [heroSlide, setHeroSlide] = useState(0);
 
   const featuredSlides = [
@@ -60,20 +51,6 @@ export default function MobileHomeShell({ onPickPackage, onSelectMoment }) {
       pkg: PACKAGES[3],
     },
   ];
-
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(favorites));
-    } catch {
-      // ignore
-    }
-  }, [favorites]);
-
-  const toggleFavorite = (pkgId) => {
-    setFavorites((prev) =>
-      prev.includes(pkgId) ? prev.filter((id) => id !== pkgId) : [...prev, pkgId]
-    );
-  };
 
   const currentSlide = featuredSlides[heroSlide] || featuredSlides[0];
   const q = searchQuery.trim().toLowerCase();
@@ -98,7 +75,7 @@ export default function MobileHomeShell({ onPickPackage, onSelectMoment }) {
   )}`;
 
   return (
-    <div className="stitch-mobile-shell">
+    <div className="stitch-mobile-page">
       {/* Top Header: Location & Quick WA Bell */}
       <header className="m-header">
         <div className="m-location">
@@ -143,15 +120,16 @@ export default function MobileHomeShell({ onPickPackage, onSelectMoment }) {
             />
           </search>
 
-          <a
-            href="#galeri"
+          <button
+            type="button"
             className="m-tune-btn"
-            aria-label="Filter tipe venue di galeri"
+            aria-label="Buka halaman galeri & filter venue"
+            onClick={() => onNavigatePage?.("galeri")}
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
               <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6" />
             </svg>
-          </a>
+          </button>
         </div>
 
         {/* Featured Hero Banner Card + Dots */}
@@ -164,7 +142,7 @@ export default function MobileHomeShell({ onPickPackage, onSelectMoment }) {
               <button
                 type="button"
                 className="btn btn--plum btn--sm"
-                onClick={() => setDetailPkg(currentSlide.pkg)}
+                onClick={() => onOpenDetail?.(currentSlide.pkg)}
               >
                 Lihat Paket
               </button>
@@ -196,7 +174,7 @@ export default function MobileHomeShell({ onPickPackage, onSelectMoment }) {
           </div>
         </section>
 
-        {/* Kategori Acara (4 Circular Pastel Icons + Lihat Semua 9) */}
+        {/* Kategori Acara (4 Circular Pastel Icons + Expandable All 9) */}
         <section className="m-cats-section" aria-label="Kategori acara">
           <div className="m-section-head">
             <h2>Kategori Acara</h2>
@@ -236,7 +214,7 @@ export default function MobileHomeShell({ onPickPackage, onSelectMoment }) {
                   key={label}
                   type="button"
                   className="m-extra-pill"
-                  onClick={() => onSelectMoment?.(label)}
+                  onClick={() => onNavigatePage?.("galeri")}
                 >
                   {label}
                 </button>
@@ -282,7 +260,7 @@ export default function MobileHomeShell({ onPickPackage, onSelectMoment }) {
                         type="button"
                         className="package-card__media-btn"
                         aria-label={`Lihat detail ${pkg.title}`}
-                        onClick={() => setDetailPkg(pkg)}
+                        onClick={() => onOpenDetail?.(pkg)}
                       >
                         <SmartImage
                           src={pkg.image}
@@ -297,7 +275,7 @@ export default function MobileHomeShell({ onPickPackage, onSelectMoment }) {
                         className={`fav-icon-btn fav-icon-btn--overlay ${isFav ? "is-active" : ""}`}
                         aria-pressed={isFav}
                         aria-label={isFav ? `Hapus ${pkg.title} dari favorit` : `Simpan ${pkg.title} ke favorit`}
-                        onClick={() => toggleFavorite(pkg.id)}
+                        onClick={() => onToggleFavorite?.(pkg.id)}
                       >
                         {isFav ? "♥" : "♡"}
                       </button>
@@ -306,17 +284,14 @@ export default function MobileHomeShell({ onPickPackage, onSelectMoment }) {
                     <div className="m-pkg-card__body">
                       <h3 className="m-pkg-card__title">{pkg.title}</h3>
                       <p className="m-pkg-card__sub">{pkg.paletteLabel}</p>
-                      <a
-                        href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(
-                          `Halo Darma Party, saya tertarik ${pkg.title}.`
-                        )}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                      <button
+                        type="button"
                         className="m-pkg-card__cta"
+                        onClick={() => onOpenDetail?.(pkg)}
                       >
-                        <span>Cek Harga WA</span>
+                        <span>Lihat Detail</span>
                         <span aria-hidden="true">→</span>
-                      </a>
+                      </button>
                     </div>
                   </article>
                 );
@@ -358,14 +333,6 @@ export default function MobileHomeShell({ onPickPackage, onSelectMoment }) {
           </a>
         </section>
       </div>
-
-      <PackageDetailDialog
-        pkg={detailPkg}
-        isFavorite={detailPkg ? favorites.includes(detailPkg.id) : false}
-        onToggleFavorite={toggleFavorite}
-        onClose={() => setDetailPkg(null)}
-        onBookForm={onPickPackage}
-      />
     </div>
   );
 }
