@@ -16,6 +16,7 @@ import FaqSection from "./components/FaqSection";
 import ConsultSection from "./components/ConsultSection";
 import Footer from "./components/Footer";
 import MobileBottomNav from "./components/MobileBottomNav";
+import MobileHomeShell from "./components/MobileHomeShell";
 
 export default function App() {
   const [selectedMoment, setSelectedMoment] = useState("all");
@@ -72,13 +73,23 @@ export default function App() {
       <Navbar />
 
       <main id="konten-utama">
-        <HeroSection />
-        <StatsStrip />
-        <MomentsSection
-          selectedMoment={selectedMoment}
+        {/* Mobile-App First Layout from Stitch (visible on <= 768px) */}
+        <MobileHomeShell
+          onPickPackage={handlePickPackage}
           onSelectMoment={handleSelectMomentCard}
         />
-        <PackagesSection onPickPackage={handlePickPackage} />
+
+        {/* Desktop Editorial Layout (visible on > 768px) */}
+        <div className="desktop-only-intro">
+          <HeroSection />
+          <StatsStrip />
+          <MomentsSection
+            selectedMoment={selectedMoment}
+            onSelectMoment={handleSelectMomentCard}
+          />
+          <PackagesSection onPickPackage={handlePickPackage} />
+        </div>
+
         <GallerySection
           selectedMoment={selectedMoment}
           selectedVenue={selectedVenue}
