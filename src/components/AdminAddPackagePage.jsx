@@ -663,16 +663,16 @@ export default function AdminAddPackagePage({
                   return matchCat && matchQuery;
                 })
                 .map((item) => (
-                  <article key={item.id} className="m-pkg-card">
-                    <div className="m-pkg-card__left">
+                  <article key={item.id} className="m-adm-pkg-card">
+                    <div className="m-adm-pkg-card__left">
                       <img
                         src={item.image}
                         alt={item.title}
                         width="64"
                         height="64"
-                        className="m-pkg-card__img"
+                        className="m-adm-pkg-card__img"
                       />
-                      <div className="m-pkg-card__meta">
+                      <div className="m-adm-pkg-card__meta">
                         <strong>{item.title}</strong>
                         <span className="is-price">{item.price}</span>
                         <span className="is-status">
@@ -684,10 +684,10 @@ export default function AdminAddPackagePage({
                         </span>
                       </div>
                     </div>
-                    <div className="m-pkg-card__actions">
+                    <div className="m-adm-pkg-card__actions">
                       <button
                         type="button"
-                        className="m-pkg-edit-btn"
+                        className="m-adm-pkg-btn is-edit"
                         onClick={() => {
                           setNama(item.title);
                           setPalet(item.paletteLabel || "");
@@ -700,7 +700,7 @@ export default function AdminAddPackagePage({
                       {item.isCustom && (
                         <button
                           type="button"
-                          className="m-admin-saved-item__del"
+                          className="m-adm-pkg-btn is-delete"
                           onClick={() => onDeletePackage?.(item.id)}
                         >
                           Hapus
