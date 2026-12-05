@@ -116,6 +116,91 @@ export default function AdminAddPackagePage({
   const [bookingSearch, setBookingSearch] = useState("");
   const [pkgFilter, setPkgFilter] = useState("all");
   const [pkgSearch, setPkgSearch] = useState("");
+  const [adminProfile, setAdminProfile] = useState(() => {
+    try {
+      const raw = window.localStorage.getItem("darma_admin_profile_v1");
+      if (raw) return JSON.parse(raw);
+    } catch {
+      // ignore
+    }
+    return {
+      name: "Kak Darma",
+      email: "gagadarma@darmapartyplanner.com",
+      wa: "0812-6851-2796",
+      city: "Kota Padang, Sumatera Barat",
+      avatar: "/images/stitch-owner-avatar.jpg",
+    };
+  });
+  const [profileToast, setProfileToast] = useState(false);
+
+  const handleProfileSave = (e) => {
+    e.preventDefault();
+    try {
+      window.localStorage.setItem("darma_admin_profile_v1", JSON.stringify(adminProfile));
+    } catch {
+      // ignore
+    }
+    setProfileToast(true);
+  };
+
+  const handleProfileAvatarChange = (file) => {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === "string") {
+        setAdminProfile((prev) => ({ ...prev, avatar: reader.result }));
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const renderMobileAdminBottomNav = () => (
+    <nav aria-label="Navigasi admin" className="m-admin-float-nav">
+      <button
+        type="button"
+        aria-label="Ringkasan"
+        className={`m-admin-float-nav__btn ${deskTab === "dashboard" ? "is-active" : ""}`}
+        onClick={() => setDeskTab("dashboard")}
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M3 13h8V3H3v10Zm0 8h8v-6H3v6Zm10 0h8V11h-8v10Zm0-18v6h8V3h-8Z" />
+        </svg>
+      </button>
+      <button
+        type="button"
+        aria-label="Jadwal Booking"
+        className={`m-admin-float-nav__btn ${deskTab === "booking" ? "is-active" : ""}`}
+        onClick={() => setDeskTab("booking")}
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2" />
+          <path d="M16 2v4M8 2v4M3 10h18" />
+        </svg>
+      </button>
+      <button
+        type="button"
+        aria-label="Kelola Paket"
+        className={`m-admin-float-nav__btn ${deskTab === "manage" ? "is-active" : ""}`}
+        onClick={() => setDeskTab("manage")}
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+          <path d="m3.3 7 8.7 5 8.7-5M12 22V12" />
+        </svg>
+      </button>
+      <button
+        type="button"
+        aria-label="Profil Owner"
+        className={`m-admin-float-nav__btn ${deskTab === "profile" ? "is-active" : ""}`}
+        onClick={() => setDeskTab("profile")}
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 20a8 8 0 0 1 16 0" />
+        </svg>
+      </button>
+    </nav>
+  );
 
   const allAdminPackages = [
     ...customPackages.map((p) => ({ ...p, isCustom: true })),
@@ -382,52 +467,7 @@ export default function AdminAddPackagePage({
             </section>
           </main>
 
-          <nav aria-label="Navigasi admin" className="m-admin-float-nav">
-            <button
-              type="button"
-              aria-label="Ringkasan"
-              className="m-admin-float-nav__btn is-active"
-              onClick={() => setDeskTab("dashboard")}
-            >
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M3 13h8V3H3v10Zm0 8h8v-6H3v6Zm10 0h8V11h-8v10Zm0-18v6h8V3h-8Z" />
-              </svg>
-            </button>
-            <button
-              type="button"
-              aria-label="Jadwal Booking"
-              className="m-admin-float-nav__btn"
-              onClick={() => setDeskTab("booking")}
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <rect x="3" y="4" width="18" height="18" rx="2" />
-                <path d="M16 2v4M8 2v4M3 10h18" />
-              </svg>
-            </button>
-            <button
-              type="button"
-              aria-label="Kelola Paket"
-              className="m-admin-float-nav__btn"
-              onClick={() => setDeskTab("manage")}
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
-                <path d="m3.3 7 8.7 5 8.7-5M12 22V12" />
-              </svg>
-            </button>
-            <button
-              type="button"
-              aria-label="Lihat Website"
-              className="m-admin-float-nav__btn"
-              onClick={onBack}
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <path d="M3 9l2-5h14l2 5" />
-                <path d="M3 9v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9" />
-                <path d="M9 21V12h6v9" />
-              </svg>
-            </button>
-          </nav>
+          {renderMobileAdminBottomNav()}
         </div>
       ) : deskTab === "booking" ? (
         <div className="m-bk-page">
@@ -549,53 +589,7 @@ export default function AdminAddPackagePage({
             </div>
           </main>
 
-          <nav aria-label="Navigasi admin" className="m-admin-float-nav">
-            <button
-              type="button"
-              aria-label="Tambah Paket"
-              className="m-admin-float-nav__btn"
-              onClick={() => setDeskTab("add")}
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="3" />
-                <path d="M12 8v8M8 12h8" />
-              </svg>
-            </button>
-            <button
-              type="button"
-              aria-label="Jadwal Booking"
-              className="m-admin-float-nav__btn is-active"
-              onClick={() => setDeskTab("booking")}
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <rect x="3" y="4" width="18" height="18" rx="2" />
-                <path d="M16 2v4M8 2v4M3 10h18" />
-              </svg>
-            </button>
-            <button
-              type="button"
-              aria-label="Kelola Paket"
-              className="m-admin-float-nav__btn"
-              onClick={() => setDeskTab("manage")}
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
-                <path d="m3.3 7 8.7 5 8.7-5M12 22V12" />
-              </svg>
-            </button>
-            <button
-              type="button"
-              aria-label="Lihat Katalog"
-              className="m-admin-float-nav__btn"
-              onClick={onBack}
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <path d="M3 9l2-5h14l2 5" />
-                <path d="M3 9v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9" />
-                <path d="M9 21V12h6v9" />
-              </svg>
-            </button>
-          </nav>
+          {renderMobileAdminBottomNav()}
         </div>
       ) : deskTab === "manage" ? (
         <div className="m-bk-page">
@@ -723,53 +717,140 @@ export default function AdminAddPackagePage({
             </div>
           </main>
 
-          <nav aria-label="Navigasi admin" className="m-admin-float-nav">
-            <button
-              type="button"
-              aria-label="Tambah Paket"
-              className="m-admin-float-nav__btn"
-              onClick={() => setDeskTab("add")}
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="3" />
-                <path d="M12 8v8M8 12h8" />
-              </svg>
-            </button>
-            <button
-              type="button"
-              aria-label="Jadwal Booking"
-              className="m-admin-float-nav__btn"
-              onClick={() => setDeskTab("booking")}
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <rect x="3" y="4" width="18" height="18" rx="2" />
-                <path d="M16 2v4M8 2v4M3 10h18" />
-              </svg>
-            </button>
-            <button
-              type="button"
-              aria-label="Kelola Paket"
-              className="m-admin-float-nav__btn is-active"
-              onClick={() => setDeskTab("manage")}
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
-                <path d="m3.3 7 8.7 5 8.7-5M12 22V12" />
-              </svg>
-            </button>
-            <button
-              type="button"
-              aria-label="Lihat Katalog"
-              className="m-admin-float-nav__btn"
-              onClick={onBack}
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <path d="M3 9l2-5h14l2 5" />
-                <path d="M3 9v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9" />
-                <path d="M9 21V12h6v9" />
-              </svg>
-            </button>
-          </nav>
+          {renderMobileAdminBottomNav()}
+        </div>
+      ) : deskTab === "profile" ? (
+        <div className="m-bk-page">
+          <header className="m-bk-header">
+            <div className="m-bk-header__left">
+              <div>
+                <h1 className="m-bk-title">Profil Admin</h1>
+                <span className="m-bk-sub">Darma Party • Kota Padang</span>
+              </div>
+            </div>
+
+            {onLogout && (
+              <button
+                type="button"
+                className="m-prof-logout-btn"
+                onClick={onLogout}
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                  <polyline points="16 17 21 12 16 7" />
+                  <line x1="21" y1="12" x2="9" y2="12" />
+                </svg>
+                <span>Keluar</span>
+              </button>
+            )}
+          </header>
+
+          <main className="m-bk-main">
+            <section className="m-prof-owner-card" aria-label="Foto dan identitas owner">
+              <img
+                src={adminProfile.avatar}
+                alt="Kak Darma — Owner"
+                width="64"
+                height="64"
+                className="m-prof-avatar"
+              />
+              <div className="m-prof-owner-meta">
+                <h2>{adminProfile.name || "Kak Darma"}</h2>
+                <span className="is-role">Owner &amp; Lead Decorator</span>
+                <label className="m-prof-upload-link">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                    <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+                    <circle cx="12" cy="13" r="3" />
+                  </svg>
+                  <span>Ubah Foto</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="visually-hidden"
+                    onChange={(e) => handleProfileAvatarChange(e.target.files?.[0])}
+                  />
+                </label>
+              </div>
+            </section>
+
+            {profileToast && (
+              <div className="m-save-toast" role="status">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+                <span>Profil admin berhasil disimpan!</span>
+              </div>
+            )}
+
+            <form className="m-prof-form" onSubmit={handleProfileSave}>
+              <section className="m-admin-card" aria-label="Informasi akun admin">
+                <h2 className="m-admin-card__title">Informasi Akun &amp; Usaha</h2>
+
+                <div className="m-admin-field">
+                  <label htmlFor="mob-prof-nama">Nama Lengkap</label>
+                  <input
+                    id="mob-prof-nama"
+                    type="text"
+                    value={adminProfile.name}
+                    onChange={(e) =>
+                      setAdminProfile((prev) => ({ ...prev, name: e.target.value }))
+                    }
+                  />
+                </div>
+
+                <div className="m-admin-field">
+                  <label htmlFor="mob-prof-email">Email Login Admin</label>
+                  <input
+                    id="mob-prof-email"
+                    type="email"
+                    value={adminProfile.email}
+                    onChange={(e) =>
+                      setAdminProfile((prev) => ({ ...prev, email: e.target.value }))
+                    }
+                  />
+                </div>
+
+                <div className="m-admin-field">
+                  <label htmlFor="mob-prof-wa">WhatsApp Bisnis</label>
+                  <input
+                    id="mob-prof-wa"
+                    type="text"
+                    value={adminProfile.wa}
+                    onChange={(e) =>
+                      setAdminProfile((prev) => ({ ...prev, wa: e.target.value }))
+                    }
+                  />
+                </div>
+
+                <div className="m-admin-field">
+                  <label htmlFor="mob-prof-city">Area Layanan</label>
+                  <input
+                    id="mob-prof-city"
+                    type="text"
+                    value={adminProfile.city}
+                    onChange={(e) =>
+                      setAdminProfile((prev) => ({ ...prev, city: e.target.value }))
+                    }
+                  />
+                </div>
+              </section>
+
+              <button type="submit" className="m-prof-save-btn">
+                <span>Simpan Perubahan</span>
+              </button>
+
+              <button
+                type="button"
+                className="m-prof-catalog-btn"
+                onClick={onBack}
+              >
+                Lihat Katalog Website
+              </button>
+            </form>
+          </main>
+
+          {renderMobileAdminBottomNav()}
         </div>
       ) : (
         <>
