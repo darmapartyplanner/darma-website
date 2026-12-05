@@ -26,6 +26,7 @@ const AdminLoginPage = lazy(() => import("./components/AdminLoginPage"));
 
 const FAV_STORAGE_KEY = "darma_fav_packages_v1";
 const CUSTOM_PKG_KEY = "darma_custom_packages_v1";
+const HIDDEN_PKG_KEY = "darma_hidden_packages_v1";
 const ADMIN_AUTH_KEY = "darma_admin_auth_v1";
 
 function isAdminPath() {
@@ -79,6 +80,14 @@ export default function App() {
   const [detailPkg, setDetailPkg] = useState(null);
   const [favorites, setFavorites] = useState(loadFavorites);
   const [customPackages, setCustomPackages] = useState(loadCustomPackages);
+  const [hiddenPackageIds, setHiddenPackageIds] = useState(() => {
+    try {
+      const raw = window.localStorage.getItem(HIDDEN_PKG_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch {
+      return [];
+    }
+  });
   const [inAdminRoute, setInAdminRoute] = useState(isAdminPath);
   const [adminAuthed, setAdminAuthed] = useState(loadAdminAuth);
 
@@ -137,20 +146,34 @@ export default function App() {
   };
 
   const handleDeleteCustomPackage = (pkgId) => {
-    setCustomPackages((prev) => {
-      const next = prev.filter((p) => p.id !== pkgId);
-      try {
-        window.localStorage.setItem(CUSTOM_PKG_KEY, JSON.stringify(next));
-      } catch {
-        // ignore
-      }
-      return next;
-    });
+    const isCustom = customPackages.some((p) => p.id === pkgId);
+    if (isCustom) {
+      setCustomPackages((prev) => {
+        const next = prev.filter((p) => p.id !== pkgId);
+        try {
+          window.localStorage.setItem(CUSTOM_PKG_KEY, JSON.stringify(next));
+        } catch {
+          // ignore
+        }
+        return next;
+      });
+    } else {
+      setHiddenPackageIds((prev) => {
+        if (prev.includes(pkgId)) return prev;
+        const next = [...prev, pkgId];
+        try {
+          window.localStorage.setItem(HIDDEN_PKG_KEY, JSON.stringify(next));
+        } catch {
+          // ignore
+        }
+        return next;
+      });
+    }
   };
 
   const allPackages = [
     ...customPackages.filter((p) => p.published !== false),
-    ...PACKAGES,
+    ...PACKAGES.filter((p) => !hiddenPackageIds.includes(p.id)),
   ];
 
   useEffect(() => {
@@ -270,6 +293,7 @@ export default function App() {
             <div className="admin-portal-wrap">
               <AdminAddPackagePage
                 customPackages={customPackages}
+                hiddenPackageIds={hiddenPackageIds}
                 onBack={exitAdminRoute}
                 onSavePackage={handleSaveCustomPackage}
                 onDeletePackage={handleDeleteCustomPackage}

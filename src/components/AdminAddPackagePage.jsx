@@ -91,6 +91,7 @@ const BOOKING_SCHEDULE = [
 
 export default function AdminAddPackagePage({
   customPackages = [],
+  hiddenPackageIds = [],
   onBack,
   onSavePackage,
   onDeletePackage,
@@ -118,7 +119,10 @@ export default function AdminAddPackagePage({
 
   const allAdminPackages = [
     ...customPackages.map((p) => ({ ...p, isCustom: true })),
-    ...PACKAGES.map((p) => ({ ...p, isCustom: false })),
+    ...PACKAGES.filter((p) => !hiddenPackageIds.includes(p.id)).map((p) => ({
+      ...p,
+      isCustom: false,
+    })),
   ];
 
   const handlePhotoChange = (slotIdx, file) => {
@@ -687,7 +691,8 @@ export default function AdminAddPackagePage({
                     <div className="m-adm-pkg-card__actions">
                       <button
                         type="button"
-                        className="m-adm-pkg-btn is-edit"
+                        aria-label={`Edit ${item.title}`}
+                        className="m-adm-pkg-icon-btn is-edit"
                         onClick={() => {
                           setNama(item.title);
                           setPalet(item.paletteLabel || "");
@@ -695,17 +700,23 @@ export default function AdminAddPackagePage({
                           setDeskTab("add");
                         }}
                       >
-                        Edit
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                          <path d="M12 20h9" />
+                          <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                        </svg>
                       </button>
-                      {item.isCustom && (
-                        <button
-                          type="button"
-                          className="m-adm-pkg-btn is-delete"
-                          onClick={() => onDeletePackage?.(item.id)}
-                        >
-                          Hapus
-                        </button>
-                      )}
+                      <button
+                        type="button"
+                        aria-label={`Hapus ${item.title}`}
+                        className="m-adm-pkg-icon-btn is-delete"
+                        onClick={() => onDeletePackage?.(item.id)}
+                      >
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                          <path d="M3 6h18" />
+                          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                          <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                        </svg>
+                      </button>
                     </div>
                   </article>
                 ))}

@@ -5210,7 +5210,7 @@ dialog.detail-dialog {
   min-block-size: 100dvh;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
   background: #F8FAF8;
 }
 
@@ -5562,30 +5562,35 @@ dialog.detail-dialog {
 
 .m-adm-pkg-card__actions {
   display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0.35rem;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.45rem;
   flex-shrink: 0;
 }
 
-.m-adm-pkg-btn {
-  border-radius: var(--radius-pill);
-  padding: 0.35rem 0.875rem;
-  font: inherit;
-  font-size: 0.6875rem;
-  font-weight: 600;
+.m-adm-pkg-icon-btn {
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border-radius: 0.625rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
-  text-align: center;
-  white-space: nowrap;
+  padding: 0;
 }
 
-.m-adm-pkg-btn.is-edit {
+.m-adm-pkg-icon-btn svg {
+  inline-size: 1.05rem;
+  block-size: 1.05rem;
+}
+
+.m-adm-pkg-icon-btn.is-edit {
   background: #E9F3EF;
   border: 1px solid #BFC8C5;
   color: #2A635B;
 }
 
-.m-adm-pkg-btn.is-delete {
+.m-adm-pkg-icon-btn.is-delete {
   background: #FCEEEE;
   border: 1px solid rgba(186, 26, 26, 0.25);
   color: #BA1A1A;
