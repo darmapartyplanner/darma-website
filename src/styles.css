@@ -5131,3 +5131,710 @@ dialog.detail-dialog {
   font-weight: 600;
   cursor: pointer;
 }
+
+/* ==========================================================================
+   DESKTOP ADMIN WORKSPACE (Stitch Tambah Paket Website > 900px)
+   ========================================================================== */
+.admin-desk-shell {
+  display: none;
+}
+
+@media (min-width: 901px) {
+  .admin-portal-wrap .stitch-admin-page {
+    display: none;
+  }
+
+  .admin-desk-shell {
+    display: flex;
+    min-block-size: 100dvh;
+    background: #F8FAF8;
+    color: #184740;
+  }
+
+  .admin-desk-sidebar {
+    inline-size: 16rem;
+    flex-shrink: 0;
+    background: #FFFFFF;
+    border-inline-end: 1px solid #BFC8C5;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .admin-desk-sidebar__top {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .admin-desk-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .admin-desk-brand img {
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    flex-shrink: 0;
+  }
+
+  .admin-desk-brand strong {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #184740;
+  }
+
+  .admin-desk-brand span {
+    display: block;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    color: #3B635C;
+  }
+
+  .admin-desk-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+
+  .admin-desk-nav__item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.625rem 0.875rem;
+    border-radius: 1rem;
+    border: 0;
+    background: transparent;
+    color: #3B635C;
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: start;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .admin-desk-nav__item:hover {
+    background: #E9F3EF;
+  }
+
+  .admin-desk-nav__item.is-active {
+    background: #2A635B;
+    color: #FFFFFF;
+  }
+
+  .admin-desk-nav__item.is-danger:hover {
+    background: #FCEEEE;
+    color: #BA1A1A;
+  }
+
+  .admin-desk-nav__item svg {
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    flex-shrink: 0;
+  }
+
+  .admin-desk-owner {
+    border-radius: 1rem;
+    background: #E9F3EF;
+    border: 1px solid #BFC8C5;
+    padding: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .admin-desk-owner img {
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid #2A635B;
+    flex-shrink: 0;
+  }
+
+  .admin-desk-owner strong {
+    display: block;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #184740;
+  }
+
+  .admin-desk-owner span {
+    display: block;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    color: #3B635C;
+  }
+
+  .admin-desk-workspace {
+    flex: 1;
+    min-inline-size: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .admin-desk-header {
+    padding: 1.25rem 2rem;
+    background: #F8FAF8;
+    border-block-end: 1px solid #BFC8C5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .admin-desk-header__left {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+  }
+
+  .admin-desk-header__left h1 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #184740;
+  }
+
+  .admin-desk-header__left p {
+    margin: 0.15rem 0 0;
+    font-size: 0.75rem;
+    color: #3B635C;
+  }
+
+  .admin-desk-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  .admin-desk-btn-ghost {
+    border-radius: var(--radius-pill);
+    background: #FFFFFF;
+    border: 1px solid #BFC8C5;
+    color: #184740;
+    padding: 0.625rem 1.25rem;
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .admin-desk-btn-ghost:hover {
+    background: #E9F3EF;
+  }
+
+  .admin-desk-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: var(--radius-pill);
+    background: #2A635B;
+    border: 0;
+    color: #FFFFFF;
+    padding: 0.625rem 1.5rem;
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .admin-desk-btn-primary:hover {
+    background: #447C73;
+  }
+
+  .admin-desk-btn-primary svg {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+
+  .admin-desk-main {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .admin-desk-toast {
+    border-radius: 1rem;
+    background: #D1F8FF;
+    color: #004F58;
+    border: 1px solid #BFC8C5;
+    padding: 0.875rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .admin-desk-toast__msg {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .admin-desk-toast__msg svg {
+    inline-size: 1.15rem;
+    block-size: 1.15rem;
+    flex-shrink: 0;
+  }
+
+  .admin-desk-toast button {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .admin-desk-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .admin-desk-col-left {
+    grid-column: span 7;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .admin-desk-col-right {
+    grid-column: span 5;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .admin-desk-card {
+    background: #FFFFFF;
+    border: 1px solid #BFC8C5;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.125rem;
+  }
+
+  .admin-desk-card__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-block-end: 0.875rem;
+    border-block-end: 1px solid #BFC8C5;
+  }
+
+  .admin-desk-card__head h2 {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #184740;
+  }
+
+  .admin-desk-card__head span {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    color: #3B635C;
+  }
+
+  .admin-desk-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+
+  .admin-desk-field label,
+  .admin-desk-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #184740;
+  }
+
+  .admin-desk-field input,
+  .admin-desk-field select,
+  .admin-desk-field textarea {
+    inline-size: 100%;
+    border-radius: 0.75rem;
+    background: #F8FAF8;
+    border: 1px solid #BFC8C5;
+    padding: 0.625rem 0.875rem;
+    font: inherit;
+    font-size: 0.875rem;
+    color: #184740;
+  }
+
+  .admin-desk-field input:focus,
+  .admin-desk-field select:focus,
+  .admin-desk-field textarea:focus {
+    outline: none;
+    border-color: #2A635B;
+    box-shadow: 0 0 0 1px #2A635B;
+  }
+
+  .admin-desk-field-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .admin-desk-price-wrap {
+    display: flex;
+    align-items: center;
+    border-radius: 0.75rem;
+    background: #F8FAF8;
+    border: 1px solid #BFC8C5;
+    overflow: hidden;
+  }
+
+  .admin-desk-price-wrap:focus-within {
+    border-color: #2A635B;
+    box-shadow: 0 0 0 1px #2A635B;
+  }
+
+  .admin-desk-price-wrap span {
+    padding: 0.625rem 0.875rem;
+    background: #E9F3EF;
+    border-inline-end: 1px solid #BFC8C5;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #3B635C;
+  }
+
+  .admin-desk-price-wrap input {
+    border: 0;
+    background: transparent;
+    box-shadow: none !important;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .admin-desk-include-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+
+  .admin-desk-include-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    border-radius: 0.75rem;
+    background: #E9F3EF;
+    border: 1px solid #BFC8C5;
+    padding: 0.625rem 0.875rem;
+  }
+
+  .admin-desk-include-row__text {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-size: 0.75rem;
+    color: #184740;
+  }
+
+  .admin-desk-include-row__text svg {
+    inline-size: 1rem;
+    block-size: 1rem;
+    color: #2A635B;
+    flex-shrink: 0;
+  }
+
+  .admin-desk-include-row button {
+    border: 0;
+    background: transparent;
+    color: #3B635C;
+    cursor: pointer;
+    padding: 0.15rem;
+    display: inline-flex;
+  }
+
+  .admin-desk-include-row button:hover {
+    color: #BA1A1A;
+  }
+
+  .admin-desk-include-row button svg {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+
+  .admin-desk-include-add {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding-block-start: 0.25rem;
+  }
+
+  .admin-desk-include-add input {
+    flex: 1;
+    border-radius: 0.75rem;
+    background: #F8FAF8;
+    border: 1px solid #BFC8C5;
+    padding: 0.625rem 0.875rem;
+    font: inherit;
+    font-size: 0.75rem;
+    color: #184740;
+  }
+
+  .admin-desk-include-add button {
+    border-radius: 0.75rem;
+    background: #2A635B;
+    border: 0;
+    color: #FFFFFF;
+    padding: 0.625rem 1rem;
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .admin-desk-upload-main {
+    cursor: pointer;
+    border-radius: 1rem;
+    background: #E9F3EF;
+    border: 2px dashed #BFC8C5;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 0.5rem;
+    min-block-size: 10rem;
+    overflow: hidden;
+  }
+
+  .admin-desk-upload-main:hover {
+    background: #E1EFEA;
+  }
+
+  .admin-desk-upload-icon {
+    inline-size: 3rem;
+    block-size: 3rem;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 1px solid #BFC8C5;
+    color: #2A635B;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .admin-desk-upload-icon svg {
+    inline-size: 1.4rem;
+    block-size: 1.4rem;
+  }
+
+  .admin-desk-upload-main strong {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #184740;
+  }
+
+  .admin-desk-upload-main span {
+    font-size: 0.75rem;
+    color: #3B635C;
+  }
+
+  .admin-desk-upload-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .admin-desk-upload-slot {
+    cursor: pointer;
+    aspect-ratio: 1;
+    border-radius: 0.75rem;
+    background: #F8FAF8;
+    border: 1px dashed #BFC8C5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    color: #3B635C;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    overflow: hidden;
+  }
+
+  .admin-desk-upload-slot:hover {
+    background: #E9F3EF;
+  }
+
+  .admin-desk-plus {
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+
+  .admin-desk-upload-preview {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    border-radius: 0.625rem;
+  }
+
+  .admin-desk-venue-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .admin-desk-venue-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .admin-desk-chip {
+    border-radius: var(--radius-pill);
+    background: #E9F3EF;
+    color: #3B635C;
+    border: 1px solid #BFC8C5;
+    padding: 0.375rem 0.875rem;
+    font: inherit;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .admin-desk-chip.is-active {
+    background: #2A635B;
+    color: #FFFFFF;
+    border-color: #2A635B;
+  }
+
+  .admin-desk-publish-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-block-start: 0.75rem;
+    border-block-start: 1px solid #BFC8C5;
+    cursor: pointer;
+  }
+
+  .admin-desk-publish-row strong {
+    display: block;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #184740;
+  }
+
+  .admin-desk-publish-row span {
+    display: block;
+    font-size: 0.75rem;
+    color: #3B635C;
+  }
+
+  .admin-desk-publish-row input {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    accent-color: #2A635B;
+    flex-shrink: 0;
+  }
+
+  .admin-desk-preview-card {
+    background: #E2F4F6;
+    border: 1px solid #BFC8C5;
+    border-radius: 1rem;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .admin-desk-preview-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    color: #3B635C;
+  }
+
+  .admin-desk-preview-badge {
+    border-radius: var(--radius-pill);
+    background: #D1F8FF;
+    color: #004F58;
+    padding: 0.15rem 0.625rem;
+    font-weight: 600;
+  }
+
+  .admin-desk-preview-card__inner {
+    background: #FFFFFF;
+    border: 1px solid #BFC8C5;
+    border-radius: 0.875rem;
+    padding: 0.875rem;
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+  }
+
+  .admin-desk-preview-card__inner img {
+    inline-size: 4rem;
+    block-size: 4rem;
+    border-radius: 0.625rem;
+    object-fit: cover;
+    border: 1px solid #BFC8C5;
+    flex-shrink: 0;
+  }
+
+  .admin-desk-preview-card__meta {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  .admin-desk-preview-card__meta strong {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #184740;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .admin-desk-preview-card__meta .is-price {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #2A635B;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .admin-desk-preview-card__meta .is-loc {
+    font-size: 0.75rem;
+    color: #3B635C;
+  }
+
+  .admin-desk-empty {
+    margin: 0;
+    font-size: 0.875rem;
+    color: #3B635C;
+  }
+
+  .admin-desk-saved-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}

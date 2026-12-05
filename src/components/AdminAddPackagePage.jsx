@@ -46,6 +46,7 @@ export default function AdminAddPackagePage({
   ]);
   const [publishToCatalog, setPublishToCatalog] = useState(true);
   const [savedToast, setSavedToast] = useState(false);
+  const [deskTab, setDeskTab] = useState("add");
 
   const handlePhotoChange = (slotIdx, file) => {
     if (!file) return;
@@ -124,6 +125,7 @@ export default function AdminAddPackagePage({
   };
 
   return (
+    <>
     <div className="stitch-mobile-page stitch-admin-page">
       {/* Contextual Header */}
       <header className="m-ctx-header">
@@ -415,5 +417,428 @@ export default function AdminAddPackagePage({
         </button>
       </footer>
     </div>
+
+    {/* Desktop Admin Workspace (> 900px, matches Stitch Desktop Tambah Paket) */}
+    <div className="admin-desk-shell">
+      <aside className="admin-desk-sidebar">
+        <div className="admin-desk-sidebar__top">
+          <div className="admin-desk-brand">
+            <img
+              src="/images/stitch-owner-hero.jpg"
+              alt="Logo Darma Party Planner"
+              width="44"
+              height="44"
+            />
+            <div>
+              <strong>Darma Party</strong>
+              <span>Admin • Kota Padang</span>
+            </div>
+          </div>
+
+          <nav className="admin-desk-nav" aria-label="Menu utama admin">
+            <button
+              type="button"
+              className={`admin-desk-nav__item ${deskTab === "add" ? "is-active" : ""}`}
+              onClick={() => setDeskTab("add")}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+                <path d="M12 8v8M8 12h8" />
+              </svg>
+              <span>Tambah Paket</span>
+            </button>
+
+            <button
+              type="button"
+              className={`admin-desk-nav__item ${deskTab === "manage" ? "is-active" : ""}`}
+              onClick={() => setDeskTab("manage")}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+                <path d="m3.3 7 8.7 5 8.7-5M12 22V12" />
+              </svg>
+              <span>Kelola Paket ({customPackages.length})</span>
+            </button>
+
+            <button
+              type="button"
+              className="admin-desk-nav__item"
+              onClick={onBack}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d="M3 9l2-5h14l2 5" />
+                <path d="M3 9v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9" />
+                <path d="M9 21V12h6v9" />
+              </svg>
+              <span>Lihat Katalog</span>
+            </button>
+
+            {onLogout && (
+              <button
+                type="button"
+                className="admin-desk-nav__item is-danger"
+                onClick={onLogout}
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                  <polyline points="16 17 21 12 16 7" />
+                  <line x1="21" y1="12" x2="9" y2="12" />
+                </svg>
+                <span>Keluar Admin</span>
+              </button>
+            )}
+          </nav>
+        </div>
+
+        <div className="admin-desk-owner">
+          <img
+            src="/images/stitch-owner-avatar.jpg"
+            alt="Kak Darma — Owner"
+            width="40"
+            height="40"
+          />
+          <div>
+            <strong>Kak Darma</strong>
+            <span>Owner • Est. 2015</span>
+          </div>
+        </div>
+      </aside>
+
+      <div className="admin-desk-workspace">
+        <header className="admin-desk-header">
+          <div className="admin-desk-header__left">
+            <button
+              type="button"
+              className="m-circle-icon-btn"
+              aria-label="Kembali ke katalog"
+              onClick={onBack}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+            </button>
+            <div>
+              <h1>{deskTab === "add" ? "Tambah Paket Baru" : "Kelola Paket Custom"}</h1>
+              <p>
+                {deskTab === "add"
+                  ? "Lengkapi foto, harga, dan rincian dekorasi untuk katalog Kota Padang"
+                  : "Daftar paket tambahan yang tersimpan di katalog browser ini"}
+              </p>
+            </div>
+          </div>
+
+          {deskTab === "add" && (
+            <div className="admin-desk-header__actions">
+              <button type="button" className="admin-desk-btn-ghost" onClick={onBack}>
+                Batal
+              </button>
+              <button type="submit" form="paket-form-desktop" className="admin-desk-btn-primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                  <polyline points="17 21 17 13 7 13 7 21" />
+                  <polyline points="7 3 7 8 15 8" />
+                </svg>
+                <span>Simpan Paket</span>
+              </button>
+            </div>
+          )}
+        </header>
+
+        <main className="admin-desk-main">
+          {savedToast && (
+            <div className="admin-desk-toast" role="status">
+              <div className="admin-desk-toast__msg">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+                <span>Paket baru berhasil disimpan dan tampil di katalog Darma Party Planner!</span>
+              </div>
+              <button type="button" onClick={onBack}>
+                Lihat Katalog
+              </button>
+            </div>
+          )}
+
+          {deskTab === "manage" ? (
+            <section className="admin-desk-card">
+              <div className="admin-desk-card__head">
+                <h2>Paket Tersimpan ({customPackages.length})</h2>
+                <span>Tersimpan di Katalog</span>
+              </div>
+              {customPackages.length === 0 ? (
+                <p className="admin-desk-empty">
+                  Belum ada paket tambahan yang dibuat. Klik tab <strong>Tambah Paket</strong> untuk menambahkan paket baru.
+                </p>
+              ) : (
+                <div className="admin-desk-saved-grid">
+                  {customPackages.map((item) => (
+                    <div key={item.id} className="m-admin-saved-item">
+                      <img src={item.image} alt={item.title} width="56" height="56" />
+                      <div className="m-admin-saved-item__meta">
+                        <strong>{item.title}</strong>
+                        <span>{item.price}</span>
+                      </div>
+                      <button
+                        type="button"
+                        className="m-admin-saved-item__del"
+                        onClick={() => onDeletePackage?.(item.id)}
+                      >
+                        Hapus
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </section>
+          ) : (
+            <form id="paket-form-desktop" className="admin-desk-grid" onSubmit={handleSubmit}>
+              {/* Left 7 Cols */}
+              <div className="admin-desk-col-left">
+                <section className="admin-desk-card" aria-label="Informasi utama paket">
+                  <div className="admin-desk-card__head">
+                    <h2>Informasi Paket</h2>
+                    <span>Wajib diisi (*)</span>
+                  </div>
+
+                  <div className="admin-desk-field">
+                    <label htmlFor="desk-input-nama">Nama Paket *</label>
+                    <input
+                      id="desk-input-nama"
+                      type="text"
+                      required
+                      value={nama}
+                      onChange={(e) => setNama(e.target.value)}
+                      placeholder="cth: Paket Aqiqah Pastel"
+                    />
+                  </div>
+
+                  <div className="admin-desk-field-row">
+                    <div className="admin-desk-field">
+                      <label htmlFor="desk-input-kategori">Kategori Acara *</label>
+                      <select
+                        id="desk-input-kategori"
+                        value={kategori}
+                        onChange={(e) => setKategori(e.target.value)}
+                      >
+                        {CATEGORY_OPTIONS.map((opt) => (
+                          <option key={opt.value} value={opt.value}>
+                            {opt.label}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div className="admin-desk-field">
+                      <label htmlFor="desk-input-harga">Harga Mulai (Rp) *</label>
+                      <div className="admin-desk-price-wrap">
+                        <span>Rp</span>
+                        <input
+                          id="desk-input-harga"
+                          type="text"
+                          inputMode="numeric"
+                          required
+                          value={harga}
+                          onChange={(e) => setHarga(e.target.value)}
+                          placeholder="1.850.000"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="admin-desk-field">
+                    <label htmlFor="desk-input-palet">Palet Warna Default</label>
+                    <input
+                      id="desk-input-palet"
+                      type="text"
+                      value={palet}
+                      onChange={(e) => setPalet(e.target.value)}
+                      placeholder="cth: Mint • Ivory • Gold"
+                    />
+                  </div>
+
+                  <div className="admin-desk-field">
+                    <label htmlFor="desk-input-deskripsi">Deskripsi Singkat</label>
+                    <textarea
+                      id="desk-input-deskripsi"
+                      rows={3}
+                      value={deskripsi}
+                      onChange={(e) => setDeskripsi(e.target.value)}
+                      placeholder="Jelaskan konsep dekorasi, ukuran backdrop, dan keunggulan paket..."
+                    />
+                  </div>
+                </section>
+
+                <section className="admin-desk-card" aria-label="Item yang termasuk dalam paket">
+                  <div className="admin-desk-card__head">
+                    <h2>Item yang Termasuk</h2>
+                    <span>Include Paket</span>
+                  </div>
+
+                  <div className="admin-desk-include-list">
+                    {includes.map((item, idx) => (
+                      <div key={`${item}-${idx}`} className="admin-desk-include-row">
+                        <div className="admin-desk-include-row__text">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="m9 12 2 2 4-4" />
+                          </svg>
+                          <span>{item}</span>
+                        </div>
+                        <button
+                          type="button"
+                          aria-label="Hapus item"
+                          onClick={() => handleRemoveInclude(idx)}
+                        >
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                            <path d="M18 6 6 18M6 6l12 12" />
+                          </svg>
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="admin-desk-include-add">
+                    <input
+                      type="text"
+                      value={newInclude}
+                      onChange={(e) => setNewInclude(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") {
+                          e.preventDefault();
+                          handleAddInclude();
+                        }
+                      }}
+                      placeholder="Tambah item include (cth: Papan Nama Akrilik)..."
+                    />
+                    <button type="button" onClick={handleAddInclude}>
+                      <span>+ Tambah</span>
+                    </button>
+                  </div>
+                </section>
+              </div>
+
+              {/* Right 5 Cols */}
+              <div className="admin-desk-col-right">
+                <section className="admin-desk-card" aria-label="Unggah foto paket">
+                  <div className="admin-desk-card__head">
+                    <h2>Foto &amp; Galeri</h2>
+                    <span>Maks. 4 Foto</span>
+                  </div>
+
+                  <label className="admin-desk-upload-main">
+                    {photos[0] ? (
+                      <img src={photos[0]} alt="Preview foto utama" className="admin-desk-upload-preview" />
+                    ) : (
+                      <>
+                        <span className="admin-desk-upload-icon">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                            <rect x="3" y="3" width="18" height="18" rx="3" />
+                            <circle cx="8.5" cy="8.5" r="1.5" />
+                            <path d="m21 15-5-5L5 21" />
+                          </svg>
+                        </span>
+                        <strong>Unggah Foto Utama</strong>
+                        <span>Klik atau seret foto backdrop (JPG / PNG)</span>
+                      </>
+                    )}
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="sr-only"
+                      onChange={(e) => handlePhotoChange(0, e.target.files?.[0])}
+                    />
+                  </label>
+
+                  <div className="admin-desk-upload-grid">
+                    {[1, 2, 3].map((slot) => (
+                      <label key={slot} className="admin-desk-upload-slot">
+                        {photos[slot] ? (
+                          <img src={photos[slot]} alt={`Preview foto ${slot + 1}`} className="admin-desk-upload-preview" />
+                        ) : (
+                          <>
+                            <span className="admin-desk-plus">+</span>
+                            <span>Foto {slot + 1}</span>
+                          </>
+                        )}
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="sr-only"
+                          onChange={(e) => handlePhotoChange(slot, e.target.files?.[0])}
+                        />
+                      </label>
+                    ))}
+                  </div>
+                </section>
+
+                <section className="admin-desk-card" aria-label="Venue dan status publikasi">
+                  <div className="admin-desk-card__head">
+                    <h2>Venue &amp; Publikasi</h2>
+                  </div>
+
+                  <div className="admin-desk-venue-block">
+                    <span className="admin-desk-label">Cocok untuk Venue (Kota Padang)</span>
+                    <div className="admin-desk-venue-chips">
+                      {VENUE_OPTIONS.map((venue) => {
+                        const active = selectedVenues.includes(venue);
+                        return (
+                          <button
+                            key={venue}
+                            type="button"
+                            aria-pressed={active}
+                            className={`admin-desk-chip ${active ? "is-active" : ""}`}
+                            onClick={() => toggleVenue(venue)}
+                          >
+                            {venue}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <label className="admin-desk-publish-row">
+                    <div>
+                      <strong>Tampilkan di Katalog</strong>
+                      <span>Paket langsung terlihat oleh pengunjung website</span>
+                    </div>
+                    <input
+                      type="checkbox"
+                      checked={publishToCatalog}
+                      onChange={(e) => setPublishToCatalog(e.target.checked)}
+                    />
+                  </label>
+                </section>
+
+                <section className="admin-desk-preview-card" aria-label="Pratinjau kartu katalog">
+                  <div className="admin-desk-preview-card__top">
+                    <span>Pratinjau Kartu Katalog</span>
+                    <span className="admin-desk-preview-badge">
+                      {CATEGORY_OPTIONS.find((c) => c.value === kategori)?.label || kategori}
+                    </span>
+                  </div>
+                  <div className="admin-desk-preview-card__inner">
+                    <img
+                      src={photos[0] || "/images/stitch-aqiqah.jpg"}
+                      alt="Pratinjau foto paket"
+                      width="64"
+                      height="64"
+                    />
+                    <div className="admin-desk-preview-card__meta">
+                      <strong>{nama.trim() || "Paket Aqiqah Pastel"}</strong>
+                      <span className="is-price">
+                        {harga.trim() ? `Mulai Rp ${harga.trim()}` : "Mulai Rp 1.850.000"}
+                      </span>
+                      <span className="is-loc">Area Kota Padang</span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </form>
+          )}
+        </main>
+      </div>
+    </div>
+    </>
   );
 }
