@@ -22,14 +22,14 @@ export default function BalloonScene3D({ paused = false }) {
     try {
       renderer = new THREE.WebGLRenderer({
         alpha: true,
-        antialias: true,
-        powerPreference: "high-performance",
+        antialias: false,
+        powerPreference: "low-power",
       });
     } catch {
       return undefined;
     }
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.08;
@@ -179,13 +179,18 @@ export default function BalloonScene3D({ paused = false }) {
     intersectionObserver.observe(container);
 
     let rafId = 0;
+    let lastFrameTime = 0;
     const clock = new THREE.Clock();
 
-    const animate = () => {
+    const animate = (now) => {
       rafId = window.requestAnimationFrame(animate);
       if (!inView || pausedRef.current || reducedMotionQuery.matches) {
         return;
       }
+      if (now - lastFrameTime < 33) {
+        return;
+      }
+      lastFrameTime = now;
 
       const t = clock.getElapsedTime();
       pointer.x += (pointer.targetX - pointer.x) * 0.05;

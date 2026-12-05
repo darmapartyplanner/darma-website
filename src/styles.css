@@ -3246,8 +3246,7 @@ dialog.detail-dialog {
     justify-content: space-between;
     gap: 0.75rem;
     padding: 0.9rem 1rem;
-    background: rgba(248, 250, 248, 0.94);
-    backdrop-filter: blur(10px);
+    background: rgba(248, 250, 248, 0.97);
     border-block-end: 1px solid rgba(24, 71, 64, 0.08);
   }
 

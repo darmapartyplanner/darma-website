@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { MotionConfig } from "framer-motion";
 import SplashOverlay from "./components/SplashOverlay";
 import NetworkBanner from "./components/NetworkBanner";
@@ -17,11 +17,12 @@ import ConsultSection from "./components/ConsultSection";
 import Footer from "./components/Footer";
 import MobileBottomNav from "./components/MobileBottomNav";
 import MobileHomeShell from "./components/MobileHomeShell";
-import MobileDetailPage from "./components/MobileDetailPage";
-import MobileAboutPage from "./components/MobileAboutPage";
-import AdminAddPackagePage from "./components/AdminAddPackagePage";
-import AdminLoginPage from "./components/AdminLoginPage";
 import { PACKAGES } from "./data/content";
+
+const MobileDetailPage = lazy(() => import("./components/MobileDetailPage"));
+const MobileAboutPage = lazy(() => import("./components/MobileAboutPage"));
+const AdminAddPackagePage = lazy(() => import("./components/AdminAddPackagePage"));
+const AdminLoginPage = lazy(() => import("./components/AdminLoginPage"));
 
 const FAV_STORAGE_KEY = "darma_fav_packages_v1";
 const CUSTOM_PKG_KEY = "darma_custom_packages_v1";
@@ -268,22 +269,24 @@ export default function App() {
     return (
       <MotionConfig reducedMotion="user">
         <NetworkBanner />
-        {!adminAuthed ? (
-          <AdminLoginPage
-            onLoginSuccess={handleAdminLoginSuccess}
-            onBackToCatalog={exitAdminRoute}
-          />
-        ) : (
-          <div className="admin-portal-wrap">
-            <AdminAddPackagePage
-              customPackages={customPackages}
-              onBack={exitAdminRoute}
-              onSavePackage={handleSaveCustomPackage}
-              onDeletePackage={handleDeleteCustomPackage}
-              onLogout={handleAdminLogout}
+        <Suspense fallback={null}>
+          {!adminAuthed ? (
+            <AdminLoginPage
+              onLoginSuccess={handleAdminLoginSuccess}
+              onBackToCatalog={exitAdminRoute}
             />
-          </div>
-        )}
+          ) : (
+            <div className="admin-portal-wrap">
+              <AdminAddPackagePage
+                customPackages={customPackages}
+                onBack={exitAdminRoute}
+                onSavePackage={handleSaveCustomPackage}
+                onDeletePackage={handleDeleteCustomPackage}
+                onLogout={handleAdminLogout}
+              />
+            </div>
+          )}
+        </Suspense>
       </MotionConfig>
     );
   }
@@ -337,19 +340,23 @@ export default function App() {
             )}
 
             {mobilePage === "tentang" && (
-              <MobileAboutPage
-                onBack={() => navigateMobilePage("home")}
-                onOpenAdmin={enterAdminRoute}
-              />
+              <Suspense fallback={null}>
+                <MobileAboutPage
+                  onBack={() => navigateMobilePage("home")}
+                  onOpenAdmin={enterAdminRoute}
+                />
+              </Suspense>
             )}
 
             {mobilePage === "detail" && (
-              <MobileDetailPage
-                pkg={detailPkg}
-                isFavorite={detailPkg ? favorites.includes(detailPkg.id) : false}
-                onToggleFavorite={toggleFavorite}
-                onBack={() => navigateMobilePage(prevMobilePage)}
-              />
+              <Suspense fallback={null}>
+                <MobileDetailPage
+                  pkg={detailPkg}
+                  isFavorite={detailPkg ? favorites.includes(detailPkg.id) : false}
+                  onToggleFavorite={toggleFavorite}
+                  onBack={() => navigateMobilePage(prevMobilePage)}
+                />
+              </Suspense>
             )}
           </div>
         ) : (

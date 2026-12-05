@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { WA_NUMBER } from "../data/content";
 import { WhatsAppIcon } from "./Icons";
@@ -25,6 +25,15 @@ const heroItem = {
 
 export default function HeroSection() {
   const [scenePaused, setScenePaused] = useState(false);
+  const [enable3D, setEnable3D] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)");
+    const update = () => setEnable3D(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   const waHref = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(
     "Halo Admin Darma Party Planner, saya ingin cek ketersediaan tanggal acara."
@@ -32,9 +41,11 @@ export default function HeroSection() {
 
   return (
     <section className="hero" aria-labelledby="hero-heading">
-      <Suspense fallback={null}>
-        <BalloonScene3D paused={scenePaused} />
-      </Suspense>
+      {enable3D && (
+        <Suspense fallback={null}>
+          <BalloonScene3D paused={scenePaused} />
+        </Suspense>
+      )}
 
       <div className="container hero-grid">
         <motion.div

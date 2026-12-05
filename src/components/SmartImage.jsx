@@ -61,6 +61,7 @@ export default function SmartImage({
           width={width}
           height={height}
           loading={loading}
+          decoding="async"
           fetchPriority={fetchPriority}
           className={`smart-media__img ${status === "loaded" ? "is-loaded" : ""} ${className}`}
           onLoad={() => setStatus("loaded")}
