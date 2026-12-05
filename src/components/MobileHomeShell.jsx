@@ -306,14 +306,17 @@ export default function MobileHomeShell({ onPickPackage, onSelectMoment }) {
                     <div className="m-pkg-card__body">
                       <h3 className="m-pkg-card__title">{pkg.title}</h3>
                       <p className="m-pkg-card__sub">{pkg.paletteLabel}</p>
-                      <button
-                        type="button"
+                      <a
+                        href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(
+                          `Halo Darma Party, saya tertarik ${pkg.title}.`
+                        )}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="m-pkg-card__cta"
-                        onClick={() => setDetailPkg(pkg)}
                       >
-                        <span>Detail &amp; Cek WA</span>
+                        <span>Cek Harga WA</span>
                         <span aria-hidden="true">→</span>
-                      </button>
+                      </a>
                     </div>
                   </article>
                 );
