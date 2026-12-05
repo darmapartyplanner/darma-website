@@ -5837,4 +5837,261 @@ dialog.detail-dialog {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
   }
+
+  /* Jadwal Booking Desktop */
+  .admin-desk-search {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    inline-size: 18rem;
+    background: #FFFFFF;
+    border: 1px solid #BFC8C5;
+    border-radius: 0.75rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .admin-desk-search svg {
+    inline-size: 1rem;
+    block-size: 1rem;
+    color: #3B635C;
+    flex-shrink: 0;
+  }
+
+  .admin-desk-search input {
+    inline-size: 100%;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    font: inherit;
+    font-size: 0.75rem;
+    color: #184740;
+  }
+
+  .admin-desk-search input:focus {
+    outline: none;
+  }
+
+  .admin-desk-booking-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .admin-desk-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .admin-desk-kpi {
+    border-radius: 1rem;
+    padding: 1rem;
+    border: 1px solid #BFC8C5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .admin-desk-kpi.is-pink { background: #E2F4F6; }
+  .admin-desk-kpi.is-yellow { background: #E4F2EE; }
+  .admin-desk-kpi.is-peach { background: #FDF6E7; }
+  .admin-desk-kpi.is-lavender { background: #EBF0F2; }
+
+  .admin-desk-kpi span {
+    display: block;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    color: #3B635C;
+  }
+
+  .admin-desk-kpi strong {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #184740;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .admin-desk-kpi svg {
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    color: #2A635B;
+    flex-shrink: 0;
+  }
+
+  .admin-desk-kpi.is-peach svg {
+    color: #006874;
+  }
+
+  .admin-desk-table-card {
+    background: #FFFFFF;
+    border: 1px solid #BFC8C5;
+    border-radius: 1rem;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .admin-desk-table-card__head {
+    padding: 1rem 1.5rem;
+    border-block-end: 1px solid #BFC8C5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .admin-desk-table-card__title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .admin-desk-table-card__title h2 {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #184740;
+  }
+
+  .admin-desk-month-pill {
+    border-radius: var(--radius-pill);
+    background: #E9F3EF;
+    border: 1px solid #BFC8C5;
+    padding: 0.15rem 0.75rem;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    color: #3B635C;
+    white-space: nowrap;
+  }
+
+  .admin-desk-filter-chips {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .admin-desk-table-scroll {
+    overflow-x: auto;
+  }
+
+  .admin-desk-table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  .admin-desk-table thead tr {
+    background: #E9F3EF;
+    border-block-end: 1px solid #BFC8C5;
+  }
+
+  .admin-desk-table th {
+    padding: 0.75rem 1rem;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    color: #3B635C;
+    white-space: nowrap;
+  }
+
+  .admin-desk-table td {
+    padding: 1rem;
+    border-block-end: 1px solid #BFC8C5;
+    font-size: 0.75rem;
+    color: #184740;
+  }
+
+  .admin-desk-table tbody tr:last-child td {
+    border-block-end: 0;
+  }
+
+  .admin-desk-table tbody tr:hover {
+    background: #F8FAF8;
+  }
+
+  .admin-desk-table th.is-right,
+  .admin-desk-table td.is-right {
+    text-align: right;
+  }
+
+  .admin-desk-table td.is-nowrap {
+    white-space: nowrap;
+  }
+
+  .admin-desk-table td.is-num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .admin-desk-table td.is-muted {
+    color: #3B635C;
+  }
+
+  .admin-desk-client-cell {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .admin-desk-client-cell strong {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #184740;
+  }
+
+  .admin-desk-client-cell span {
+    font-size: 0.75rem;
+    color: #3B635C;
+  }
+
+  .admin-desk-status-pill {
+    display: inline-flex;
+    border-radius: var(--radius-pill);
+    padding: 0.25rem 0.625rem;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .admin-desk-status-pill.is-pending {
+    background: #FDF6E7;
+    border: 1px solid #BFC8C5;
+    color: #184740;
+  }
+
+  .admin-desk-status-pill.is-confirmed {
+    background: #D1F8FF;
+    color: #004F58;
+  }
+
+  .admin-desk-status-pill.is-done {
+    background: #E9F3EF;
+    border: 1px solid #BFC8C5;
+    color: #3B635C;
+  }
+
+  .admin-desk-action-link {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .admin-desk-action-link:hover {
+    text-decoration: underline;
+  }
+
+  .admin-desk-action-link.is-primary {
+    color: #2A635B;
+  }
+
+  .admin-desk-action-link.is-secondary {
+    color: #006874;
+  }
+
+  .admin-desk-action-muted {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    color: #3B635C;
+  }
 }

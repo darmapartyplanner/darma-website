@@ -25,6 +25,69 @@ const DEFAULT_INCLUDES = [
   "Pasang & Bongkar Area Kota Padang",
 ];
 
+const BOOKING_SCHEDULE = [
+  {
+    id: "bk-1",
+    client: "Ibu Rina",
+    packageName: "Paket Aqiqah Pastel",
+    dateTime: "Min, 14 Des • 08:00",
+    venue: "Jl. Khatib Sulaiman No. 24",
+    team: "3 Orang",
+    status: "pending",
+    statusLabel: "Menunggu DP",
+    actionLabel: "Follow Up WA",
+    actionType: "secondary",
+  },
+  {
+    id: "bk-2",
+    client: "Nadia & Sahabat",
+    packageName: "Bridal & Table Decor",
+    dateTime: "Sab, 20 Des • 14:00",
+    venue: "ZHM Premiere Padang",
+    team: "3 Orang",
+    status: "confirmed",
+    statusLabel: "Terkonfirmasi",
+    actionLabel: "Chat Klien",
+    actionType: "primary",
+  },
+  {
+    id: "bk-3",
+    client: "Bpk. Hendra",
+    packageName: "Pastel Storybook Birthday",
+    dateTime: "Min, 21 Des • 09:30",
+    venue: "Santika Premiere Padang",
+    team: "4 Orang",
+    status: "confirmed",
+    statusLabel: "Terkonfirmasi",
+    actionLabel: "Chat Klien",
+    actionType: "primary",
+  },
+  {
+    id: "bk-4",
+    client: "Sari & Keluarga",
+    packageName: "Graduation & Photobooth",
+    dateTime: "Sel, 23 Des • 13:00",
+    venue: "Ibis Padang",
+    team: "3 Orang",
+    status: "pending",
+    statusLabel: "Menunggu DP",
+    actionLabel: "Follow Up WA",
+    actionType: "secondary",
+  },
+  {
+    id: "bk-5",
+    client: "Amelia Putri",
+    packageName: "Blush Ballroom Arch",
+    dateTime: "Sab, 6 Des • 17:00",
+    venue: "Axana Hotel Padang",
+    team: "4 Orang",
+    status: "done",
+    statusLabel: "Selesai",
+    actionLabel: "Lunas",
+    actionType: "muted",
+  },
+];
+
 export default function AdminAddPackagePage({
   customPackages = [],
   onBack,
@@ -47,6 +110,8 @@ export default function AdminAddPackagePage({
   const [publishToCatalog, setPublishToCatalog] = useState(true);
   const [savedToast, setSavedToast] = useState(false);
   const [deskTab, setDeskTab] = useState("add");
+  const [bookingFilter, setBookingFilter] = useState("all");
+  const [bookingSearch, setBookingSearch] = useState("");
 
   const handlePhotoChange = (slotIdx, file) => {
     if (!file) return;
@@ -450,6 +515,20 @@ export default function AdminAddPackagePage({
 
             <button
               type="button"
+              className={`admin-desk-nav__item ${deskTab === "booking" ? "is-active" : ""}`}
+              onClick={() => setDeskTab("booking")}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+              <span>Jadwal Booking</span>
+            </button>
+
+            <button
+              type="button"
               className={`admin-desk-nav__item ${deskTab === "manage" ? "is-active" : ""}`}
               onClick={() => setDeskTab("manage")}
             >
@@ -518,10 +597,18 @@ export default function AdminAddPackagePage({
               </svg>
             </button>
             <div>
-              <h1>{deskTab === "add" ? "Tambah Paket Baru" : "Kelola Paket Custom"}</h1>
+              <h1>
+                {deskTab === "add"
+                  ? "Tambah Paket Baru"
+                  : deskTab === "booking"
+                  ? "Jadwal Booking"
+                  : "Kelola Paket Custom"}
+              </h1>
               <p>
                 {deskTab === "add"
                   ? "Lengkapi foto, harga, dan rincian dekorasi untuk katalog Kota Padang"
+                  : deskTab === "booking"
+                  ? "Kelola agenda pemasangan dekorasi, status DP, dan pembagian tim area Kota Padang"
                   : "Daftar paket tambahan yang tersimpan di katalog browser ini"}
               </p>
             </div>
@@ -542,6 +629,37 @@ export default function AdminAddPackagePage({
               </button>
             </div>
           )}
+
+          {deskTab === "booking" && (
+            <div className="admin-desk-header__actions">
+              <form
+                role="search"
+                className="admin-desk-search"
+                onSubmit={(e) => e.preventDefault()}
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+                <input
+                  id="booking-search"
+                  type="search"
+                  aria-label="Cari klien atau venue"
+                  placeholder="Cari nama klien atau hotel..."
+                  value={bookingSearch}
+                  onChange={(e) => setBookingSearch(e.target.value)}
+                />
+              </form>
+              <a
+                href="https://wa.me/6281268512796"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="admin-desk-btn-primary"
+              >
+                <span>Catat via WA</span>
+              </a>
+            </div>
+          )}
         </header>
 
         <main className="admin-desk-main">
@@ -560,7 +678,138 @@ export default function AdminAddPackagePage({
             </div>
           )}
 
-          {deskTab === "manage" ? (
+          {deskTab === "booking" ? (
+            <div className="admin-desk-booking-wrap">
+              <section className="admin-desk-kpi-grid" aria-label="Ringkasan jadwal Desember">
+                <div className="admin-desk-kpi is-pink">
+                  <div>
+                    <span>Total Desember</span>
+                    <strong>18 Acara</strong>
+                  </div>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <path d="M16 2v4M8 2v4M3 10h18" />
+                  </svg>
+                </div>
+                <div className="admin-desk-kpi is-yellow">
+                  <div>
+                    <span>Terkonfirmasi</span>
+                    <strong>12 Jadwal</strong>
+                  </div>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                </div>
+                <div className="admin-desk-kpi is-peach">
+                  <div>
+                    <span>Menunggu DP</span>
+                    <strong>4 Jadwal</strong>
+                  </div>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                </div>
+                <div className="admin-desk-kpi is-lavender">
+                  <div>
+                    <span>Selesai Bulan Ini</span>
+                    <strong>2 Acara</strong>
+                  </div>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                    <polyline points="22 4 12 14.01 9 11.01" />
+                  </svg>
+                </div>
+              </section>
+
+              <section className="admin-desk-table-card" aria-label="Daftar lengkap jadwal booking">
+                <div className="admin-desk-table-card__head">
+                  <div className="admin-desk-table-card__title">
+                    <h2>Agenda Pemasangan Dekorasi</h2>
+                    <span className="admin-desk-month-pill">Desember 2026</span>
+                  </div>
+
+                  <div className="admin-desk-filter-chips" role="tablist" aria-label="Filter status jadwal">
+                    {[
+                      { id: "all", label: "Semua" },
+                      { id: "pending", label: "Menunggu DP" },
+                      { id: "confirmed", label: "Terkonfirmasi" },
+                      { id: "done", label: "Selesai" },
+                    ].map((chip) => (
+                      <button
+                        key={chip.id}
+                        type="button"
+                        aria-pressed={bookingFilter === chip.id}
+                        className={`admin-desk-chip ${bookingFilter === chip.id ? "is-active" : ""}`}
+                        onClick={() => setBookingFilter(chip.id)}
+                      >
+                        {chip.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="admin-desk-table-scroll">
+                  <table className="admin-desk-table">
+                    <thead>
+                      <tr>
+                        <th>Klien &amp; Paket</th>
+                        <th>Tanggal &amp; Jam</th>
+                        <th>Venue Kota Padang</th>
+                        <th>Tim</th>
+                        <th>Status</th>
+                        <th className="is-right">Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {BOOKING_SCHEDULE.filter((row) => {
+                        const matchStatus = bookingFilter === "all" || row.status === bookingFilter;
+                        const q = bookingSearch.trim().toLowerCase();
+                        const matchQuery =
+                          !q ||
+                          `${row.client} ${row.packageName} ${row.venue}`.toLowerCase().includes(q);
+                        return matchStatus && matchQuery;
+                      }).map((row) => (
+                        <tr key={row.id}>
+                          <td>
+                            <div className="admin-desk-client-cell">
+                              <strong>{row.client}</strong>
+                              <span>{row.packageName}</span>
+                            </div>
+                          </td>
+                          <td className="is-nowrap is-num">{row.dateTime}</td>
+                          <td className="is-muted">{row.venue}</td>
+                          <td className="is-nowrap is-muted">{row.team}</td>
+                          <td className="is-nowrap">
+                            <span className={`admin-desk-status-pill is-${row.status}`}>
+                              {row.statusLabel}
+                            </span>
+                          </td>
+                          <td className="is-right is-nowrap">
+                            {row.actionType === "muted" ? (
+                              <span className="admin-desk-action-muted">{row.actionLabel}</span>
+                            ) : (
+                              <a
+                                href={`https://wa.me/6281268512796?text=${encodeURIComponent(
+                                  `Halo ${row.client}, konfirmasi jadwal ${row.packageName} (${row.dateTime} di ${row.venue}).`
+                                )}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={`admin-desk-action-link is-${row.actionType}`}
+                              >
+                                {row.actionLabel}
+                              </a>
+                            )}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+          ) : deskTab === "manage" ? (
             <section className="admin-desk-card">
               <div className="admin-desk-card__head">
                 <h2>Paket Tersimpan ({customPackages.length})</h2>
