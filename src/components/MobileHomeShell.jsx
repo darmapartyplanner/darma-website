@@ -21,6 +21,7 @@ const EXTRA_CATEGORIES = [
 const MOBILE_CHIPS = ["Semua", "Aqiqah", "Bridal", "Ultah Anak", "Hotel", "Favorit"];
 
 export default function MobileHomeShell({
+  packages = PACKAGES,
   favorites,
   onToggleFavorite,
   onOpenDetail,
@@ -55,7 +56,7 @@ export default function MobileHomeShell({
   const currentSlide = featuredSlides[heroSlide] || featuredSlides[0];
   const q = searchQuery.trim().toLowerCase();
 
-  const filteredPackages = PACKAGES.filter((pkg) => {
+  const filteredPackages = packages.filter((pkg) => {
     const matchChip =
       activeChip === "Semua"
         ? true

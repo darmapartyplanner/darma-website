@@ -3803,3 +3803,395 @@ dialog.detail-dialog {
     font-weight: 600;
   }
 }
+
+
+/* ==========================================================================
+   18. Stitch Admin Tambah Paket Form Page
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .m-about-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    align-items: center;
+  }
+
+  .m-about-admin-link {
+    padding: 0.35rem 0.75rem;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #3B635C;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+
+  .stitch-admin-page {
+    padding-block-end: 5.5rem;
+  }
+
+  .m-admin-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 0.75rem 1rem 1rem;
+  }
+
+  .m-admin-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .m-admin-section h2 {
+    margin: 0;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #184740;
+  }
+
+  .m-upload-main {
+    cursor: pointer;
+    border-radius: 1rem;
+    background: #E9F3EF;
+    border: 2px dashed #BFC8C5;
+    padding: 1.5rem;
+    min-block-size: 9.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 0.45rem;
+    overflow: hidden;
+  }
+
+  .m-upload-main strong {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #184740;
+  }
+
+  .m-upload-main span {
+    font-size: 0.75rem;
+    color: #3B635C;
+  }
+
+  .m-upload-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 3rem;
+    block-size: 3rem;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 1px solid #BFC8C5;
+    color: #2A635B;
+  }
+
+  .m-upload-icon svg {
+    inline-size: 1.35rem;
+    block-size: 1.35rem;
+  }
+
+  .m-upload-grid3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .m-upload-slot {
+    cursor: pointer;
+    aspect-ratio: 1 / 1;
+    border-radius: 0.75rem;
+    background: #FFFFFF;
+    border: 1px dashed #BFC8C5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    color: #3B635C;
+    overflow: hidden;
+  }
+
+  .m-upload-plus {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1;
+    color: #2A635B;
+  }
+
+  .m-upload-preview {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  .m-admin-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: 1rem;
+    background: #FFFFFF;
+    border: 1px solid #BFC8C5;
+  }
+
+  .m-admin-card__title {
+    margin: 0;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #184740;
+  }
+
+  .m-admin-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .m-admin-field label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #184740;
+  }
+
+  .m-admin-field input,
+  .m-admin-field select,
+  .m-admin-field textarea {
+    inline-size: 100%;
+    border-radius: 0.75rem;
+    background: #F8FAF8;
+    border: 1px solid #BFC8C5;
+    padding: 0.625rem 0.875rem;
+    font: inherit;
+    font-size: 0.875rem;
+    color: #184740;
+  }
+
+  .m-rp-input {
+    display: flex;
+    align-items: center;
+    border-radius: 0.75rem;
+    background: #F8FAF8;
+    border: 1px solid #BFC8C5;
+    overflow: hidden;
+  }
+
+  .m-rp-input span {
+    padding: 0.625rem 0.875rem;
+    background: #E9F3EF;
+    border-inline-end: 1px solid #BFC8C5;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #3B635C;
+  }
+
+  .m-rp-input input {
+    border: 0;
+    background: transparent;
+    padding: 0.625rem 0.875rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .m-include-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .m-include-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.75rem;
+    background: #E9F3EF;
+    border: 1px solid #BFC8C5;
+  }
+
+  .m-include-item__left {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-inline-size: 0;
+  }
+
+  .m-include-item__left svg {
+    inline-size: 1rem;
+    block-size: 1rem;
+    color: #2A635B;
+    flex-shrink: 0;
+  }
+
+  .m-include-item__left span {
+    font-size: 0.75rem;
+    color: #184740;
+  }
+
+  .m-include-remove {
+    border: 0;
+    background: transparent;
+    color: #3B635C;
+    font-size: 0.85rem;
+    padding: 0.25rem;
+    cursor: pointer;
+  }
+
+  .m-include-remove:hover {
+    color: #BA1A1A;
+  }
+
+  .m-include-add {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-block-start: 0.25rem;
+  }
+
+  .m-include-add input {
+    flex: 1;
+    min-inline-size: 0;
+    border-radius: 0.75rem;
+    background: #F8FAF8;
+    border: 1px solid #BFC8C5;
+    padding: 0.5rem 0.75rem;
+    font: inherit;
+    font-size: 0.75rem;
+    color: #184740;
+  }
+
+  .m-include-add button {
+    border: 0;
+    border-radius: 0.75rem;
+    background: #2A635B;
+    color: #FFFFFF;
+    padding: 0.52rem 0.9rem;
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .m-venue-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .m-venue-chip {
+    border-radius: var(--radius-pill);
+    padding: 0.38rem 0.875rem;
+    font: inherit;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    cursor: pointer;
+    background: #E9F3EF;
+    border: 1px solid #BFC8C5;
+    color: #3B635C;
+  }
+
+  .m-venue-chip.is-active {
+    background: #2A635B;
+    border-color: #2A635B;
+    color: #FFFFFF;
+  }
+
+  .m-publish-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-block-start: 0.75rem;
+    border-block-start: 1px solid #BFC8C5;
+    cursor: pointer;
+  }
+
+  .m-publish-toggle strong {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #184740;
+  }
+
+  .m-publish-toggle span {
+    display: block;
+    font-size: 0.75rem;
+    color: #3B635C;
+  }
+
+  .m-publish-toggle input {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    accent-color: #2A635B;
+    flex-shrink: 0;
+  }
+
+  .m-save-toast {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    border-radius: 1rem;
+    background: #D1F8FF;
+    color: #004F58;
+    border: 1px solid #BFC8C5;
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .m-save-toast svg {
+    inline-size: 1.15rem;
+    block-size: 1.15rem;
+    flex-shrink: 0;
+  }
+
+  .m-admin-bottom-bar {
+    position: fixed;
+    inset-block-end: 0;
+    inset-inline: 0;
+    margin-inline: auto;
+    max-inline-size: 28rem;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    background: #FFFFFF;
+    border-block-start: 1px solid #BFC8C5;
+  }
+
+  .m-admin-cancel-btn {
+    border-radius: var(--radius-pill);
+    background: #E9F3EF;
+    border: 1px solid #BFC8C5;
+    color: #184740;
+    padding: 0.65rem 1.25rem;
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .m-admin-save-btn {
+    flex: 1;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: #2A635B;
+    color: #FFFFFF;
+    padding: 0.68rem 1.25rem;
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+}

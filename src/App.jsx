@@ -19,12 +19,24 @@ import MobileBottomNav from "./components/MobileBottomNav";
 import MobileHomeShell from "./components/MobileHomeShell";
 import MobileDetailPage from "./components/MobileDetailPage";
 import MobileAboutPage from "./components/MobileAboutPage";
+import AdminAddPackagePage from "./components/AdminAddPackagePage";
+import { PACKAGES } from "./data/content";
 
 const FAV_STORAGE_KEY = "darma_fav_packages_v1";
+const CUSTOM_PKG_KEY = "darma_custom_packages_v1";
 
 function loadFavorites() {
   try {
     const raw = window.localStorage.getItem(FAV_STORAGE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+}
+
+function loadCustomPackages() {
+  try {
+    const raw = window.localStorage.getItem(CUSTOM_PKG_KEY);
     return raw ? JSON.parse(raw) : [];
   } catch {
     return [];
@@ -46,6 +58,12 @@ export default function App() {
   const [prevMobilePage, setPrevMobilePage] = useState("home");
   const [detailPkg, setDetailPkg] = useState(null);
   const [favorites, setFavorites] = useState(loadFavorites);
+  const [customPackages, setCustomPackages] = useState(loadCustomPackages);
+
+  const allPackages = [
+    ...customPackages.filter((p) => p.published !== false),
+    ...PACKAGES,
+  ];
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 768px)");
@@ -67,6 +85,18 @@ export default function App() {
     setFavorites((prev) =>
       prev.includes(pkgId) ? prev.filter((id) => id !== pkgId) : [...prev, pkgId]
     );
+  };
+
+  const handleSaveCustomPackage = (newPkg) => {
+    setCustomPackages((prev) => {
+      const next = [newPkg, ...prev];
+      try {
+        window.localStorage.setItem(CUSTOM_PKG_KEY, JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
   };
 
   const navigateMobilePage = (page) => {
@@ -163,6 +193,7 @@ export default function App() {
           <div className="mobile-pages-root">
             {mobilePage === "home" && (
               <MobileHomeShell
+                packages={allPackages}
                 favorites={favorites}
                 onToggleFavorite={toggleFavorite}
                 onOpenDetail={openMobileDetail}
@@ -173,7 +204,7 @@ export default function App() {
             {mobilePage === "paket" && (
               <div className="stitch-mobile-page">
                 {renderMobileSubHeader("Paket & Booking")}
-                <PackagesSection onPickPackage={handlePickPackage} />
+                <PackagesSection packages={allPackages} onPickPackage={handlePickPackage} />
                 <StepsSection />
                 <ConsultSection prefill={consultPrefill} nameInputRef={nameInputRef} />
               </div>
@@ -195,7 +226,17 @@ export default function App() {
             )}
 
             {mobilePage === "tentang" && (
-              <MobileAboutPage onBack={() => navigateMobilePage("home")} />
+              <MobileAboutPage
+                onBack={() => navigateMobilePage("home")}
+                onOpenAdmin={() => navigateMobilePage("admin")}
+              />
+            )}
+
+            {mobilePage === "admin" && (
+              <AdminAddPackagePage
+                onBack={() => navigateMobilePage("tentang")}
+                onSavePackage={handleSaveCustomPackage}
+              />
             )}
 
             {mobilePage === "detail" && (
@@ -235,7 +276,7 @@ export default function App() {
       </main>
 
       {!isMobileView && <Footer />}
-      {isMobileView && mobilePage !== "detail" && (
+      {isMobileView && mobilePage !== "detail" && mobilePage !== "admin" && (
         <MobileBottomNav
           activePage={mobilePage}
           onNavigate={navigateMobilePage}

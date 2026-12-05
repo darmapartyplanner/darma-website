@@ -16,7 +16,7 @@ function loadFavorites() {
   }
 }
 
-export default function PackagesSection({ onPickPackage }) {
+export default function PackagesSection({ packages = PACKAGES, onPickPackage }) {
   const [activeChip, setActiveChip] = useState("Semua");
   const [searchQuery, setSearchQuery] = useState("");
   const [favorites, setFavorites] = useState(loadFavorites);
@@ -37,7 +37,7 @@ export default function PackagesSection({ onPickPackage }) {
   };
 
   const q = searchQuery.trim().toLowerCase();
-  const filteredPackages = PACKAGES.filter((pkg) => {
+  const filteredPackages = packages.filter((pkg) => {
     const matchChip =
       activeChip === "Semua"
         ? true

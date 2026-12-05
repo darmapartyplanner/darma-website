@@ -2,7 +2,7 @@ import { ABOUT_DATA, IG_URL, WA_DISPLAY, WA_NUMBER } from "../data/content";
 import { InstagramIcon, WhatsAppIcon } from "./Icons";
 import SmartImage from "./SmartImage";
 
-export default function MobileAboutPage({ onBack }) {
+export default function MobileAboutPage({ onBack, onOpenAdmin }) {
   const waHref = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(
     "Halo Kak Darma, saya ingin konsultasi dekorasi acara di Padang."
   )}`;
@@ -104,7 +104,7 @@ export default function MobileAboutPage({ onBack }) {
         </section>
 
         {/* Direct WhatsApp CTA */}
-        <section aria-label="Hubungi kami">
+        <section aria-label="Hubungi kami" className="m-about-actions">
           <a
             href={waHref}
             target="_blank"
@@ -114,6 +114,14 @@ export default function MobileAboutPage({ onBack }) {
             <WhatsAppIcon />
             <span>Konsultasi via WA ({WA_DISPLAY})</span>
           </a>
+
+          <button
+            type="button"
+            className="m-about-admin-link"
+            onClick={onOpenAdmin}
+          >
+            + Kelola / Tambah Paket (Admin)
+          </button>
         </section>
       </div>
     </div>
