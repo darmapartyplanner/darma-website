@@ -67,7 +67,7 @@ export default function MobileAboutPage({ onBack, onOpenAdmin }) {
                   alt="Darma — Owner Darma Party Planner Padang"
                   width="80"
                   height="80"
-                  loading="lazy"
+                  loading="eager"
                 />
               </div>
               <div className="m-owner-meta">

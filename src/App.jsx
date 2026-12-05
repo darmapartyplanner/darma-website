@@ -17,10 +17,10 @@ import ConsultSection from "./components/ConsultSection";
 import Footer from "./components/Footer";
 import MobileBottomNav from "./components/MobileBottomNav";
 import MobileHomeShell from "./components/MobileHomeShell";
+import MobileDetailPage from "./components/MobileDetailPage";
+import MobileAboutPage from "./components/MobileAboutPage";
 import { PACKAGES } from "./data/content";
 
-const MobileDetailPage = lazy(() => import("./components/MobileDetailPage"));
-const MobileAboutPage = lazy(() => import("./components/MobileAboutPage"));
 const AdminAddPackagePage = lazy(() => import("./components/AdminAddPackagePage"));
 const AdminLoginPage = lazy(() => import("./components/AdminLoginPage"));
 
@@ -331,23 +331,19 @@ export default function App() {
             )}
 
             {mobilePage === "tentang" && (
-              <Suspense fallback={null}>
-                <MobileAboutPage
-                  onBack={() => navigateMobilePage("home")}
-                  onOpenAdmin={enterAdminRoute}
-                />
-              </Suspense>
+              <MobileAboutPage
+                onBack={() => navigateMobilePage("home")}
+                onOpenAdmin={enterAdminRoute}
+              />
             )}
 
             {mobilePage === "detail" && (
-              <Suspense fallback={null}>
-                <MobileDetailPage
-                  pkg={detailPkg}
-                  isFavorite={detailPkg ? favorites.includes(detailPkg.id) : false}
-                  onToggleFavorite={toggleFavorite}
-                  onBack={() => navigateMobilePage(prevMobilePage)}
-                />
-              </Suspense>
+              <MobileDetailPage
+                pkg={detailPkg}
+                isFavorite={detailPkg ? favorites.includes(detailPkg.id) : false}
+                onToggleFavorite={toggleFavorite}
+                onBack={() => navigateMobilePage(prevMobilePage)}
+              />
             )}
           </div>
         ) : (
