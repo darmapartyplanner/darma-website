@@ -355,6 +355,17 @@ export default function AdminAddPackagePage({
             </button>
             <button
               type="button"
+              aria-label="Kelola Paket"
+              className="m-admin-float-nav__btn"
+              onClick={() => setDeskTab("manage")}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+                <path d="m3.3 7 8.7 5 8.7-5M12 22V12" />
+              </svg>
+            </button>
+            <button
+              type="button"
               aria-label="Lihat Katalog"
               className="m-admin-float-nav__btn"
               onClick={onBack}
@@ -365,20 +376,183 @@ export default function AdminAddPackagePage({
                 <path d="M9 21V12h6v9" />
               </svg>
             </button>
-            {onLogout && (
+          </nav>
+        </div>
+      ) : deskTab === "manage" ? (
+        <div className="m-bk-page">
+          <header className="m-bk-header">
+            <div className="m-bk-header__left">
               <button
                 type="button"
-                aria-label="Keluar Admin"
-                className="m-admin-float-nav__btn"
-                onClick={onLogout}
+                className="m-circle-icon-btn"
+                aria-label="Kembali ke tambah paket"
+                onClick={() => setDeskTab("add")}
               >
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-                  <polyline points="16 17 21 12 16 7" />
-                  <line x1="21" y1="12" x2="9" y2="12" />
+                  <path d="m15 18-6-6 6-6" />
                 </svg>
               </button>
-            )}
+              <div>
+                <h1 className="m-bk-title">Kelola Paket</h1>
+                <span className="m-bk-sub">Katalog Kota Padang</span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              className="m-bk-wa-btn"
+              onClick={() => setDeskTab("add")}
+            >
+              <span>+ Tambah</span>
+            </button>
+          </header>
+
+          <main className="m-bk-main">
+            <form
+              role="search"
+              className="m-bk-search"
+              onSubmit={(e) => e.preventDefault()}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <input
+                id="mob-pkg-search"
+                type="search"
+                aria-label="Cari paket dekorasi"
+                placeholder="Cari nama paket..."
+                value={pkgSearch}
+                onChange={(e) => setPkgSearch(e.target.value)}
+              />
+            </form>
+
+            <div className="m-bk-chips" role="tablist" aria-label="Filter kategori paket">
+              {[
+                { id: "all", label: "Semua" },
+                { id: "Aqiqah", label: "Aqiqah" },
+                { id: "Bridal", label: "Bridal" },
+                { id: "Ultah Anak", label: "Ultah Anak" },
+                { id: "Hotel", label: "Ballroom" },
+              ].map((chip) => (
+                <button
+                  key={chip.id}
+                  type="button"
+                  aria-pressed={pkgFilter === chip.id}
+                  className={`m-bk-chip ${pkgFilter === chip.id ? "is-active" : ""}`}
+                  onClick={() => setPkgFilter(chip.id)}
+                >
+                  {chip.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="m-bk-cards">
+              {allAdminPackages
+                .filter((item) => {
+                  const matchCat = pkgFilter === "all" || item.filterKey === pkgFilter;
+                  const q = pkgSearch.trim().toLowerCase();
+                  const matchQuery =
+                    !q ||
+                    `${item.title} ${item.moment} ${item.badge}`.toLowerCase().includes(q);
+                  return matchCat && matchQuery;
+                })
+                .map((item) => (
+                  <article key={item.id} className="m-pkg-card">
+                    <div className="m-pkg-card__left">
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        width="64"
+                        height="64"
+                        className="m-pkg-card__img"
+                      />
+                      <div className="m-pkg-card__meta">
+                        <strong>{item.title}</strong>
+                        <span className="is-price">{item.price}</span>
+                        <span className="is-status">
+                          {item.isCustom
+                            ? "Custom Admin"
+                            : item.filterKey === "Hotel"
+                            ? "Favorit Hotel"
+                            : "Aktif di Katalog"}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="m-pkg-card__actions">
+                      <button
+                        type="button"
+                        className="m-pkg-edit-btn"
+                        onClick={() => {
+                          setNama(item.title);
+                          setPalet(item.paletteLabel || "");
+                          setDeskripsi(item.desc || "");
+                          setDeskTab("add");
+                        }}
+                      >
+                        Edit
+                      </button>
+                      {item.isCustom && (
+                        <button
+                          type="button"
+                          className="m-admin-saved-item__del"
+                          onClick={() => onDeletePackage?.(item.id)}
+                        >
+                          Hapus
+                        </button>
+                      )}
+                    </div>
+                  </article>
+                ))}
+            </div>
+          </main>
+
+          <nav aria-label="Navigasi admin" className="m-admin-float-nav">
+            <button
+              type="button"
+              aria-label="Tambah Paket"
+              className="m-admin-float-nav__btn"
+              onClick={() => setDeskTab("add")}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+                <path d="M12 8v8M8 12h8" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              aria-label="Jadwal Booking"
+              className="m-admin-float-nav__btn"
+              onClick={() => setDeskTab("booking")}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <path d="M16 2v4M8 2v4M3 10h18" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              aria-label="Kelola Paket"
+              className="m-admin-float-nav__btn is-active"
+              onClick={() => setDeskTab("manage")}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+                <path d="m3.3 7 8.7 5 8.7-5M12 22V12" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              aria-label="Lihat Katalog"
+              className="m-admin-float-nav__btn"
+              onClick={onBack}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d="M3 9l2-5h14l2 5" />
+                <path d="M3 9v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9" />
+                <path d="M9 21V12h6v9" />
+              </svg>
+            </button>
           </nav>
         </div>
       ) : (

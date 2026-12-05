@@ -5443,6 +5443,81 @@ dialog.detail-dialog {
   block-size: 1.2rem;
 }
 
+/* Mobile Kelola Paket Cards */
+.m-pkg-card {
+  background: #FFFFFF;
+  border: 1px solid #BFC8C5;
+  border-radius: 1rem;
+  padding: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.m-pkg-card__left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-inline-size: 0;
+}
+
+.m-pkg-card__img {
+  inline-size: 4rem;
+  block-size: 4rem;
+  border-radius: 0.625rem;
+  object-fit: cover;
+  border: 1px solid #BFC8C5;
+  flex-shrink: 0;
+}
+
+.m-pkg-card__meta {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.m-pkg-card__meta strong {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #184740;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.m-pkg-card__meta .is-price {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: #2A635B;
+  font-variant-numeric: tabular-nums;
+}
+
+.m-pkg-card__meta .is-status {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: #3B635C;
+}
+
+.m-pkg-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.m-pkg-edit-btn {
+  border-radius: var(--radius-pill);
+  background: #E9F3EF;
+  border: 1px solid #BFC8C5;
+  padding: 0.35rem 0.875rem;
+  font: inherit;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: #2A635B;
+  cursor: pointer;
+}
+
 /* ==========================================================================
    DESKTOP ADMIN WORKSPACE (Stitch Tambah Paket Website > 900px)
    ========================================================================== */
