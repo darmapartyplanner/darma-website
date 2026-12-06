@@ -144,6 +144,7 @@ export default function AdminAddPackagePage({
   ]);
   const [publishToCatalog, setPublishToCatalog] = useState(true);
   const [savedToast, setSavedToast] = useState(false);
+  const [editingId, setEditingId] = useState(null);
   const [deskTab, setDeskTab] = useState("dashboard");
   const [bookingFilter, setBookingFilter] = useState("all");
   const [bookingSearch, setBookingSearch] = useState("");
@@ -296,7 +297,7 @@ export default function AdminAddPackagePage({
       .filter(Boolean);
 
     const newPkg = {
-      id: `pkg-custom-${Date.now()}`,
+      id: editingId || `pkg-custom-${Date.now()}`,
       filterKey: catObj.filterKey,
       badge: catObj.badge,
       badgeVariant: catObj.variant,
@@ -325,6 +326,7 @@ export default function AdminAddPackagePage({
     };
 
     onSavePackage?.(newPkg);
+    setEditingId(null);
     setSavedToast(true);
   };
 
@@ -454,7 +456,15 @@ export default function AdminAddPackagePage({
                           <span>{row.dateTime} WIB</span>
                           <strong>{row.client} — {row.packageName}</strong>
                         </div>
-                        <span className={`m-bk-status is-${row.status}`}>{row.statusLabel}</span>
+                        <button
+                      type="button"
+                      className={`m-bk-status is-${row.status}`}
+                      title="Ketuk untuk ubah status"
+                      onClick={() => cycleBookingStatus(row)}
+                      style={{ cursor: "pointer" }}
+                    >
+                      {row.statusLabel}
+                    </button>
                       </div>
                       <div className="m-bk-card__foot">
                         <span className="m-bk-venue">{row.venue}</span>
@@ -610,7 +620,15 @@ export default function AdminAddPackagePage({
                       </strong>
                       <span>{row.dateTime} WIB</span>
                     </div>
-                    <span className={`m-bk-status is-${row.status}`}>{row.statusLabel}</span>
+                    <button
+                      type="button"
+                      className={`m-bk-status is-${row.status}`}
+                      title="Ketuk untuk ubah status"
+                      onClick={() => cycleBookingStatus(row)}
+                      style={{ cursor: "pointer" }}
+                    >
+                      {row.statusLabel}
+                    </button>
                   </div>
                   <div className="m-bk-card__foot">
                     <span className="m-bk-venue">{row.venue}</span>
@@ -735,6 +753,7 @@ export default function AdminAddPackagePage({
                         aria-label={`Edit ${item.title}`}
                         className="m-adm-pkg-icon-btn is-edit"
                         onClick={() => {
+                          setEditingId(item.isCustom ? item.id : null);
                           setNama(item.title);
                           setPalet(item.paletteLabel || "");
                           setDeskripsi(item.desc || "");
