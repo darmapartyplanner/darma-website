@@ -112,7 +112,7 @@ export async function createBookingApi(booking) {
   try {
     const res = await fetch("/api/bookings", {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      headers: authHeaders({ "content-type": "application/json" }),
       body: JSON.stringify(booking),
       keepalive: true,
     });

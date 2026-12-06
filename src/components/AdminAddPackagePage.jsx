@@ -126,6 +126,7 @@ export default function AdminAddPackagePage({
   onBack,
   onSavePackage,
   onDeletePackage,
+  onCreateBooking,
   onUpdateBookingStatus,
   onSaveProfile,
   onLogout,
@@ -148,6 +149,15 @@ export default function AdminAddPackagePage({
   const [deskTab, setDeskTab] = useState("dashboard");
   const [bookingFilter, setBookingFilter] = useState("all");
   const [bookingSearch, setBookingSearch] = useState("");
+  const [showNewBookingForm, setShowNewBookingForm] = useState(false);
+  const [newBooking, setNewBooking] = useState({
+    client: "",
+    packageName: "",
+    dateTime: "",
+    venue: "",
+    team: "3 Orang",
+    status: "pending",
+  });
   const [pkgFilter, setPkgFilter] = useState("all");
   const [pkgSearch, setPkgSearch] = useState("");
   const [adminProfile, setAdminProfile] = useState(() => {
@@ -198,6 +208,28 @@ export default function AdminAddPackagePage({
         ? "done"
         : "pending";
     onUpdateBookingStatus(row.id, next);
+  };
+
+  const handleNewBookingSubmit = (e) => {
+    e.preventDefault();
+    if (!newBooking.client.trim() || !newBooking.packageName.trim()) return;
+    onCreateBooking?.({
+      client: newBooking.client.trim(),
+      packageName: newBooking.packageName.trim(),
+      dateTime: newBooking.dateTime.trim() || "Tanggal fleksibel",
+      venue: newBooking.venue.trim() || "Kota Padang",
+      team: newBooking.team.trim() || "3 Orang",
+      status: newBooking.status,
+    });
+    setNewBooking({
+      client: "",
+      packageName: "",
+      dateTime: "",
+      venue: "",
+      team: "3 Orang",
+      status: "pending",
+    });
+    setShowNewBookingForm(false);
   };
 
   const handleProfileAvatarChange = (file) => {
@@ -536,20 +568,88 @@ export default function AdminAddPackagePage({
               </div>
             </div>
 
-            <a
-              href="https://wa.me/6281268512796"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="m-bk-wa-btn"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-              </svg>
-              <span>WA</span>
-            </a>
+            <div className="m-admin-head-actions">
+              <button
+                type="button"
+                className="m-bk-wa-btn"
+                onClick={() => setShowNewBookingForm((v) => !v)}
+              >
+                <span>{showNewBookingForm ? "Tutup" : "+ Jadwal"}</span>
+              </button>
+              <a
+                href="https://wa.me/6281268512796"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="m-bk-wa-btn"
+              >
+                <span>WA</span>
+              </a>
+            </div>
           </header>
 
           <main className="m-bk-main">
+            {showNewBookingForm && (
+              <form className="m-admin-card" onSubmit={handleNewBookingSubmit}>
+                <h2 className="m-admin-card__title">Catat Jadwal Booking Baru</h2>
+                <div className="m-admin-field">
+                  <label htmlFor="mob-bk-client">Nama Klien *</label>
+                  <input
+                    id="mob-bk-client"
+                    type="text"
+                    required
+                    placeholder="cth: Ibu Rina"
+                    value={newBooking.client}
+                    onChange={(e) => setNewBooking((p) => ({ ...p, client: e.target.value }))}
+                  />
+                </div>
+                <div className="m-admin-field">
+                  <label htmlFor="mob-bk-pkg">Paket / Acara *</label>
+                  <input
+                    id="mob-bk-pkg"
+                    type="text"
+                    required
+                    placeholder="cth: Paket Aqiqah Pastel"
+                    value={newBooking.packageName}
+                    onChange={(e) => setNewBooking((p) => ({ ...p, packageName: e.target.value }))}
+                  />
+                </div>
+                <div className="m-admin-field">
+                  <label htmlFor="mob-bk-dt">Tanggal &amp; Jam</label>
+                  <input
+                    id="mob-bk-dt"
+                    type="text"
+                    placeholder="cth: Min, 14 Des • 08:00"
+                    value={newBooking.dateTime}
+                    onChange={(e) => setNewBooking((p) => ({ ...p, dateTime: e.target.value }))}
+                  />
+                </div>
+                <div className="m-admin-field">
+                  <label htmlFor="mob-bk-venue">Venue Kota Padang</label>
+                  <input
+                    id="mob-bk-venue"
+                    type="text"
+                    placeholder="cth: Santika Premiere Padang"
+                    value={newBooking.venue}
+                    onChange={(e) => setNewBooking((p) => ({ ...p, venue: e.target.value }))}
+                  />
+                </div>
+                <div className="m-admin-field">
+                  <label htmlFor="mob-bk-status">Status</label>
+                  <select
+                    id="mob-bk-status"
+                    value={newBooking.status}
+                    onChange={(e) => setNewBooking((p) => ({ ...p, status: e.target.value }))}
+                  >
+                    <option value="pending">Menunggu DP</option>
+                    <option value="confirmed">Terkonfirmasi</option>
+                    <option value="done">Selesai</option>
+                  </select>
+                </div>
+                <button type="submit" className="m-prof-save-btn">
+                  Simpan Jadwal
+                </button>
+              </form>
+            )}
             <div className="m-bk-kpi-grid">
               <div className="m-bk-kpi is-pink">
                 <span>Total</span>
@@ -1416,11 +1516,18 @@ export default function AdminAddPackagePage({
                   onChange={(e) => setBookingSearch(e.target.value)}
                 />
               </form>
+              <button
+                type="button"
+                className="admin-desk-btn-primary"
+                onClick={() => setShowNewBookingForm((v) => !v)}
+              >
+                <span>{showNewBookingForm ? "Tutup Form" : "+ Tambah Jadwal"}</span>
+              </button>
               <a
                 href="https://wa.me/6281268512796"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="admin-desk-btn-primary"
+                className="admin-desk-btn-ghost"
               >
                 <span>Catat via WA</span>
               </a>
@@ -1773,6 +1880,96 @@ export default function AdminAddPackagePage({
             </div>
           ) : deskTab === "booking" ? (
             <div className="admin-desk-booking-wrap">
+              {showNewBookingForm && (
+                <form className="admin-desk-card" onSubmit={handleNewBookingSubmit}>
+                  <div className="admin-desk-card__head">
+                    <h2>Catat Jadwal Booking Baru</h2>
+                    <span>Tersimpan ke D1</span>
+                  </div>
+                  <div className="admin-desk-field-row">
+                    <div className="admin-desk-field">
+                      <label htmlFor="desk-bk-client">Nama Klien *</label>
+                      <input
+                        id="desk-bk-client"
+                        type="text"
+                        required
+                        placeholder="cth: Ibu Rina"
+                        value={newBooking.client}
+                        onChange={(e) => setNewBooking((p) => ({ ...p, client: e.target.value }))}
+                      />
+                    </div>
+                    <div className="admin-desk-field">
+                      <label htmlFor="desk-bk-pkg">Paket / Acara *</label>
+                      <input
+                        id="desk-bk-pkg"
+                        type="text"
+                        required
+                        placeholder="cth: Paket Aqiqah Pastel"
+                        value={newBooking.packageName}
+                        onChange={(e) => setNewBooking((p) => ({ ...p, packageName: e.target.value }))}
+                      />
+                    </div>
+                  </div>
+                  <div className="admin-desk-field-row">
+                    <div className="admin-desk-field">
+                      <label htmlFor="desk-bk-dt">Tanggal &amp; Jam</label>
+                      <input
+                        id="desk-bk-dt"
+                        type="text"
+                        placeholder="cth: Min, 14 Des • 08:00"
+                        value={newBooking.dateTime}
+                        onChange={(e) => setNewBooking((p) => ({ ...p, dateTime: e.target.value }))}
+                      />
+                    </div>
+                    <div className="admin-desk-field">
+                      <label htmlFor="desk-bk-venue">Venue Kota Padang</label>
+                      <input
+                        id="desk-bk-venue"
+                        type="text"
+                        placeholder="cth: Santika Premiere Padang"
+                        value={newBooking.venue}
+                        onChange={(e) => setNewBooking((p) => ({ ...p, venue: e.target.value }))}
+                      />
+                    </div>
+                  </div>
+                  <div className="admin-desk-field-row">
+                    <div className="admin-desk-field">
+                      <label htmlFor="desk-bk-team">Tim</label>
+                      <input
+                        id="desk-bk-team"
+                        type="text"
+                        placeholder="3 Orang"
+                        value={newBooking.team}
+                        onChange={(e) => setNewBooking((p) => ({ ...p, team: e.target.value }))}
+                      />
+                    </div>
+                    <div className="admin-desk-field">
+                      <label htmlFor="desk-bk-status">Status</label>
+                      <select
+                        id="desk-bk-status"
+                        value={newBooking.status}
+                        onChange={(e) => setNewBooking((p) => ({ ...p, status: e.target.value }))}
+                      >
+                        <option value="pending">Menunggu DP</option>
+                        <option value="confirmed">Terkonfirmasi</option>
+                        <option value="done">Selesai</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div style={{ display: "flex", gap: "0.75rem", justifyContent: "flex-end" }}>
+                    <button
+                      type="button"
+                      className="admin-desk-btn-ghost"
+                      onClick={() => setShowNewBookingForm(false)}
+                    >
+                      Batal
+                    </button>
+                    <button type="submit" className="admin-desk-btn-primary">
+                      Simpan Jadwal
+                    </button>
+                  </div>
+                </form>
+              )}
               <section className="admin-desk-kpi-grid" aria-label="Ringkasan jadwal Desember">
                 <div className="admin-desk-kpi is-pink">
                   <div>

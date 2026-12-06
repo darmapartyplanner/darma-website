@@ -175,7 +175,12 @@ async function handleApi(request, env, url) {
     const dateTime = String(body.dateTime || "Tanggal fleksibel").trim().slice(0, 80);
     const venue = String(body.venue || "Kota Padang").trim().slice(0, 140);
     const team = String(body.team || "3 Orang").trim().slice(0, 40);
-    const status = "pending";
+    const isAdmin = await requireAdmin(request, env);
+    const requestedStatus = String(body.status || "pending");
+    const status =
+      isAdmin && ["pending", "confirmed", "done"].includes(requestedStatus)
+        ? requestedStatus
+        : "pending";
     const notes = String(body.notes || "").trim().slice(0, 500);
 
     await env.DB.prepare(

@@ -21,6 +21,7 @@ import MobileDetailPage from "./components/MobileDetailPage";
 import MobileAboutPage from "./components/MobileAboutPage";
 import { PACKAGES } from "./data/content";
 import {
+  createBookingApi,
   deletePackageApi,
   fetchAdminBootstrap,
   fetchBootstrap,
@@ -210,6 +211,36 @@ export default function App() {
     saveProfileApi(profile);
   };
 
+  const handleCreateBooking = async (bookingInput) => {
+    const optimistic = {
+      id: `bk-${Date.now()}`,
+      ...bookingInput,
+      statusLabel:
+        bookingInput.status === "confirmed"
+          ? "Terkonfirmasi"
+          : bookingInput.status === "done"
+          ? "Selesai"
+          : "Menunggu DP",
+      actionLabel:
+        bookingInput.status === "done"
+          ? "Lunas"
+          : bookingInput.status === "confirmed"
+          ? "Chat Klien"
+          : "Follow Up WA",
+      actionType:
+        bookingInput.status === "done"
+          ? "muted"
+          : bookingInput.status === "confirmed"
+          ? "primary"
+          : "secondary",
+    };
+    setServerBookings((prev) => [optimistic, ...prev]);
+    const saved = await createBookingApi(optimistic);
+    if (saved) {
+      setServerBookings((prev) => prev.map((b) => (b.id === optimistic.id ? saved : b)));
+    }
+  };
+
   const allPackages = [
     ...customPackages.filter((p) => p.published !== false),
     ...PACKAGES.filter((p) => !hiddenPackageIds.includes(p.id)),
@@ -387,6 +418,7 @@ export default function App() {
                 onBack={exitAdminRoute}
                 onSavePackage={handleSaveCustomPackage}
                 onDeletePackage={handleDeleteCustomPackage}
+                onCreateBooking={handleCreateBooking}
                 onUpdateBookingStatus={handleUpdateBookingStatus}
                 onSaveProfile={handleSaveProfile}
                 onLogout={handleAdminLogout}
