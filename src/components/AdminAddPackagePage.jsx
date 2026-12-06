@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { PACKAGES } from "../data/content";
 
 const CATEGORY_OPTIONS = [
@@ -92,9 +92,13 @@ const BOOKING_SCHEDULE = [
 export default function AdminAddPackagePage({
   customPackages = [],
   hiddenPackageIds = [],
+  serverBookings = [],
+  serverProfile = null,
   onBack,
   onSavePackage,
   onDeletePackage,
+  onUpdateBookingStatus,
+  onSaveProfile,
   onLogout,
 }) {
   const [photos, setPhotos] = useState([null, null, null, null]);
@@ -137,6 +141,12 @@ export default function AdminAddPackagePage({
   });
   const [profileToast, setProfileToast] = useState(false);
 
+  useEffect(() => {
+    if (serverProfile) {
+      setAdminProfile((prev) => ({ ...prev, ...serverProfile }));
+    }
+  }, [serverProfile]);
+
   const handleProfileSave = (e) => {
     e.preventDefault();
     try {
@@ -144,7 +154,20 @@ export default function AdminAddPackagePage({
     } catch {
       // ignore
     }
+    onSaveProfile?.(adminProfile);
     setProfileToast(true);
+  };
+
+  const bookingList = serverBookings.length > 0 ? serverBookings : BOOKING_SCHEDULE;
+  const cycleBookingStatus = (row) => {
+    if (!onUpdateBookingStatus) return;
+    const next =
+      row.status === "pending"
+        ? "confirmed"
+        : row.status === "confirmed"
+        ? "done"
+        : "pending";
+    onUpdateBookingStatus(row.id, next);
   };
 
   const handleProfileAvatarChange = (file) => {
@@ -396,7 +419,7 @@ export default function AdminAddPackagePage({
               </div>
 
               <div className="m-bk-cards">
-                {BOOKING_SCHEDULE.slice(0, 3)
+                {bookingList.slice(0, 3)
                   .filter((row) => bookingFilter === "all" || row.status === bookingFilter)
                   .map((row) => (
                     <article key={row.id} className="m-bk-card">
@@ -545,7 +568,7 @@ export default function AdminAddPackagePage({
             </div>
 
             <div className="m-bk-cards">
-              {BOOKING_SCHEDULE.filter((row) => {
+              {bookingList.filter((row) => {
                 const matchStatus = bookingFilter === "all" || row.status === bookingFilter;
                 const q = bookingSearch.trim().toLowerCase();
                 const matchQuery =
@@ -1663,7 +1686,7 @@ export default function AdminAddPackagePage({
                       </tr>
                     </thead>
                     <tbody>
-                      {BOOKING_SCHEDULE.slice(0, 3).map((row) => (
+                      {bookingList.slice(0, 3).map((row) => (
                         <tr key={row.id}>
                           <td>
                             <div className="admin-desk-client-cell">
@@ -1674,9 +1697,15 @@ export default function AdminAddPackagePage({
                           <td className="is-nowrap is-num">{row.dateTime}</td>
                           <td className="is-muted">{row.venue}</td>
                           <td className="is-nowrap">
-                            <span className={`admin-desk-status-pill is-${row.status}`}>
+                            <button
+                              type="button"
+                              title="Klik untuk ubah status booking"
+                              onClick={() => cycleBookingStatus(row)}
+                              className={`admin-desk-status-pill is-${row.status}`}
+                              style={{ cursor: "pointer", borderStyle: row.status === "confirmed" ? "none" : "solid" }}
+                            >
                               {row.statusLabel}
-                            </span>
+                            </button>
                           </td>
                           <td className="is-right is-nowrap">
                             <a
@@ -1782,7 +1811,7 @@ export default function AdminAddPackagePage({
                       </tr>
                     </thead>
                     <tbody>
-                      {BOOKING_SCHEDULE.filter((row) => {
+                      {bookingList.filter((row) => {
                         const matchStatus = bookingFilter === "all" || row.status === bookingFilter;
                         const q = bookingSearch.trim().toLowerCase();
                         const matchQuery =
@@ -1801,9 +1830,15 @@ export default function AdminAddPackagePage({
                           <td className="is-muted">{row.venue}</td>
                           <td className="is-nowrap is-muted">{row.team}</td>
                           <td className="is-nowrap">
-                            <span className={`admin-desk-status-pill is-${row.status}`}>
+                            <button
+                              type="button"
+                              title="Klik untuk ubah status booking"
+                              onClick={() => cycleBookingStatus(row)}
+                              className={`admin-desk-status-pill is-${row.status}`}
+                              style={{ cursor: "pointer", borderStyle: row.status === "confirmed" ? "none" : "solid" }}
+                            >
                               {row.statusLabel}
-                            </span>
+                            </button>
                           </td>
                           <td className="is-right is-nowrap">
                             {row.actionType === "muted" ? (

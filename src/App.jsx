@@ -20,6 +20,13 @@ import MobileHomeShell from "./components/MobileHomeShell";
 import MobileDetailPage from "./components/MobileDetailPage";
 import MobileAboutPage from "./components/MobileAboutPage";
 import { PACKAGES } from "./data/content";
+import {
+  deletePackageApi,
+  fetchBootstrap,
+  savePackageApi,
+  saveProfileApi,
+  updateBookingStatusApi,
+} from "./utils/api";
 
 const AdminAddPackagePage = lazy(() => import("./components/AdminAddPackagePage"));
 const AdminLoginPage = lazy(() => import("./components/AdminLoginPage"));
@@ -90,6 +97,8 @@ export default function App() {
   });
   const [inAdminRoute, setInAdminRoute] = useState(isAdminPath);
   const [adminAuthed, setAdminAuthed] = useState(loadAdminAuth);
+  const [serverBookings, setServerBookings] = useState([]);
+  const [serverProfile, setServerProfile] = useState(null);
 
   useEffect(() => {
     const onPopState = () => setInAdminRoute(isAdminPath());
@@ -169,12 +178,75 @@ export default function App() {
         return next;
       });
     }
+    deletePackageApi(pkgId);
+  };
+
+  const handleUpdateBookingStatus = (bookingId, nextStatus) => {
+    setServerBookings((prev) =>
+      prev.map((b) =>
+        b.id === bookingId
+          ? {
+              ...b,
+              status: nextStatus,
+              statusLabel:
+                nextStatus === "confirmed"
+                  ? "Terkonfirmasi"
+                  : nextStatus === "done"
+                  ? "Selesai"
+                  : "Menunggu DP",
+            }
+          : b
+      )
+    );
+    updateBookingStatusApi(bookingId, nextStatus);
+  };
+
+  const handleSaveProfile = (profile) => {
+    setServerProfile(profile);
+    saveProfileApi(profile);
   };
 
   const allPackages = [
     ...customPackages.filter((p) => p.published !== false),
     ...PACKAGES.filter((p) => !hiddenPackageIds.includes(p.id)),
   ];
+
+  useEffect(() => {
+    let active = true;
+    fetchBootstrap().then((data) => {
+      if (!active || !data) return;
+      if (Array.isArray(data.packages)) {
+        setCustomPackages(data.packages);
+        try {
+          window.localStorage.setItem(CUSTOM_PKG_KEY, JSON.stringify(data.packages));
+        } catch {
+          // ignore
+        }
+      }
+      if (Array.isArray(data.hiddenIds)) {
+        setHiddenPackageIds(data.hiddenIds);
+        try {
+          window.localStorage.setItem(HIDDEN_PKG_KEY, JSON.stringify(data.hiddenIds));
+        } catch {
+          // ignore
+        }
+      }
+      if (Array.isArray(data.bookings)) {
+        setServerBookings(data.bookings);
+      }
+      if (data.profile) {
+        setServerProfile(data.profile);
+        try {
+          window.localStorage.setItem("darma_admin_profile_v1", JSON.stringify(data.profile));
+        } catch {
+          // ignore
+        }
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 768px)");
@@ -200,7 +272,7 @@ export default function App() {
 
   const handleSaveCustomPackage = (newPkg) => {
     setCustomPackages((prev) => {
-      const next = [newPkg, ...prev];
+      const next = [newPkg, ...prev.filter((p) => p.id !== newPkg.id)];
       try {
         window.localStorage.setItem(CUSTOM_PKG_KEY, JSON.stringify(next));
       } catch {
@@ -208,6 +280,7 @@ export default function App() {
       }
       return next;
     });
+    savePackageApi(newPkg);
   };
 
   const navigateMobilePage = (page) => {
@@ -294,9 +367,13 @@ export default function App() {
               <AdminAddPackagePage
                 customPackages={customPackages}
                 hiddenPackageIds={hiddenPackageIds}
+                serverBookings={serverBookings}
+                serverProfile={serverProfile}
                 onBack={exitAdminRoute}
                 onSavePackage={handleSaveCustomPackage}
                 onDeletePackage={handleDeleteCustomPackage}
+                onUpdateBookingStatus={handleUpdateBookingStatus}
+                onSaveProfile={handleSaveProfile}
                 onLogout={handleAdminLogout}
               />
             </div>

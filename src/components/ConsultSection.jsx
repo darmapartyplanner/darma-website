@@ -10,6 +10,7 @@ import {
 } from "../data/content";
 import BriefModal from "./BriefModal";
 import { WhatsAppIcon } from "./Icons";
+import { createBookingApi } from "../utils/api";
 
 const DRAFT_STORAGE_KEY = "darma_party_planner_draft_v2";
 
@@ -159,6 +160,15 @@ export default function ConsultSection({ prefill, nameInputRef }) {
 
     const compiledBrief = lines.join("\n");
     setBriefText(compiledBrief);
+
+    createBookingApi({
+      client: formValues.nama.trim(),
+      packageName: `${formValues.kategori_momen.trim()} — ${formValues.paket.trim()}`,
+      dateTime: formValues.tanggal.trim() || "Tanggal fleksibel",
+      venue: formValues.lokasi.trim() || "Kota Padang",
+      status: "pending",
+      notes: formValues.catatan.trim(),
+    });
 
     const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(
       compiledBrief
