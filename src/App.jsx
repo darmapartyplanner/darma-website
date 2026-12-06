@@ -21,7 +21,9 @@ import MobileDetailPage from "./components/MobileDetailPage";
 import MobileAboutPage from "./components/MobileAboutPage";
 import { PACKAGES } from "./data/content";
 import {
+  changePasswordApi,
   createBookingApi,
+  deleteBookingApi,
   deletePackageApi,
   fetchAdminBootstrap,
   fetchBootstrap,
@@ -209,6 +211,11 @@ export default function App() {
   const handleSaveProfile = (profile) => {
     setServerProfile(profile);
     saveProfileApi(profile);
+  };
+
+  const handleDeleteBooking = (bookingId) => {
+    setServerBookings((prev) => prev.filter((b) => b.id !== bookingId));
+    deleteBookingApi(bookingId);
   };
 
   const handleCreateBooking = async (bookingInput) => {
@@ -420,6 +427,8 @@ export default function App() {
                 onDeletePackage={handleDeleteCustomPackage}
                 onCreateBooking={handleCreateBooking}
                 onUpdateBookingStatus={handleUpdateBookingStatus}
+                onDeleteBooking={handleDeleteBooking}
+                onChangePassword={changePasswordApi}
                 onSaveProfile={handleSaveProfile}
                 onLogout={handleAdminLogout}
               />

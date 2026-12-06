@@ -128,6 +128,8 @@ export default function AdminAddPackagePage({
   onDeletePackage,
   onCreateBooking,
   onUpdateBookingStatus,
+  onDeleteBooking,
+  onChangePassword,
   onSaveProfile,
   onLogout,
 }) {
@@ -180,6 +182,8 @@ export default function AdminAddPackagePage({
     };
   });
   const [profileToast, setProfileToast] = useState(false);
+  const [profileMsg, setProfileMsg] = useState("Profil admin berhasil disimpan!");
+  const [pwdForm, setPwdForm] = useState({ currentPassword: "", newPassword: "" });
 
   useEffect(() => {
     if (serverProfile) {
@@ -187,7 +191,7 @@ export default function AdminAddPackagePage({
     }
   }, [serverProfile]);
 
-  const handleProfileSave = (e) => {
+  const handleProfileSave = async (e) => {
     e.preventDefault();
     try {
       window.localStorage.setItem("darma_admin_profile_v1", JSON.stringify(adminProfile));
@@ -195,10 +199,29 @@ export default function AdminAddPackagePage({
       // ignore
     }
     onSaveProfile?.(adminProfile);
+    if (pwdForm.newPassword.trim()) {
+      if (onChangePassword) {
+        const res = await onChangePassword(pwdForm);
+        if (!res.ok) {
+          setProfileMsg(res.error || "Gagal mengganti kata sandi.");
+          setProfileToast(true);
+          return;
+        }
+        setPwdForm({ currentPassword: "", newPassword: "" });
+        setProfileMsg("Profil & kata sandi admin berhasil diperbarui!");
+        setProfileToast(true);
+        return;
+      }
+    }
+    setProfileMsg("Profil admin berhasil disimpan!");
     setProfileToast(true);
   };
 
   const bookingList = serverBookings.length > 0 ? serverBookings : BOOKING_SCHEDULE;
+  const totalBookings = bookingList.length;
+  const confirmedBookings = bookingList.filter((b) => b.status === "confirmed").length;
+  const pendingBookings = bookingList.filter((b) => b.status === "pending").length;
+  const doneBookings = bookingList.filter((b) => b.status === "done").length;
   const cycleBookingStatus = (row) => {
     if (!onUpdateBookingStatus) return;
     const next =
@@ -411,8 +434,8 @@ export default function AdminAddPackagePage({
                       <path d="M16 2v4M8 2v4M3 10h18" />
                     </svg>
                   </div>
-                  <strong>18</strong>
-                  <span className="m-dash-kpi__sub is-teal">+4 minggu ini</span>
+                  <strong>{totalBookings}</strong>
+                  <span className="m-dash-kpi__sub is-teal">Data aktif D1</span>
                 </article>
 
                 <article className="m-dash-kpi is-yellow">
@@ -423,8 +446,8 @@ export default function AdminAddPackagePage({
                       <path d="m9 12 2 2 4-4" />
                     </svg>
                   </div>
-                  <strong>12</strong>
-                  <span className="m-dash-kpi__sub">3 menunggu DP</span>
+                  <strong>{confirmedBookings}</strong>
+                  <span className="m-dash-kpi__sub">{pendingBookings} menunggu DP</span>
                 </article>
 
                 <article className="m-dash-kpi is-lavender">
@@ -653,15 +676,15 @@ export default function AdminAddPackagePage({
             <div className="m-bk-kpi-grid">
               <div className="m-bk-kpi is-pink">
                 <span>Total</span>
-                <strong>18</strong>
+                <strong>{totalBookings}</strong>
               </div>
               <div className="m-bk-kpi is-yellow">
                 <span>Terkunci</span>
-                <strong>12</strong>
+                <strong>{confirmedBookings}</strong>
               </div>
               <div className="m-bk-kpi is-peach">
                 <span>Tunggu DP</span>
-                <strong>4</strong>
+                <strong>{pendingBookings}</strong>
               </div>
             </div>
 
@@ -955,7 +978,7 @@ export default function AdminAddPackagePage({
                   <circle cx="12" cy="12" r="10" />
                   <path d="m9 12 2 2 4-4" />
                 </svg>
-                <span>Profil admin berhasil disimpan!</span>
+                <span>{profileMsg}</span>
               </div>
             )}
 
@@ -1596,7 +1619,7 @@ export default function AdminAddPackagePage({
                       <circle cx="12" cy="12" r="10" />
                       <path d="m9 12 2 2 4-4" />
                     </svg>
-                    <span>Perubahan profil admin berhasil disimpan!</span>
+                    <span>{profileMsg}</span>
                   </div>
                 </div>
               )}
@@ -1639,12 +1662,28 @@ export default function AdminAddPackagePage({
 
                     <div className="admin-desk-field">
                       <label htmlFor="desk-old-pwd">Kata Sandi Saat Ini</label>
-                      <input id="desk-old-pwd" type="password" placeholder="••••••••" />
+                      <input
+                        id="desk-old-pwd"
+                        type="password"
+                        placeholder="••••••••"
+                        value={pwdForm.currentPassword}
+                        onChange={(e) =>
+                          setPwdForm((p) => ({ ...p, currentPassword: e.target.value }))
+                        }
+                      />
                     </div>
 
                     <div className="admin-desk-field">
                       <label htmlFor="desk-new-pwd">Kata Sandi Baru</label>
-                      <input id="desk-new-pwd" type="password" placeholder="Minimal 8 karakter" />
+                      <input
+                        id="desk-new-pwd"
+                        type="password"
+                        placeholder="Minimal 6 karakter"
+                        value={pwdForm.newPassword}
+                        onChange={(e) =>
+                          setPwdForm((p) => ({ ...p, newPassword: e.target.value }))
+                        }
+                      />
                     </div>
                   </section>
                 </div>
@@ -1973,8 +2012,8 @@ export default function AdminAddPackagePage({
               <section className="admin-desk-kpi-grid" aria-label="Ringkasan jadwal Desember">
                 <div className="admin-desk-kpi is-pink">
                   <div>
-                    <span>Total Desember</span>
-                    <strong>18 Acara</strong>
+                    <span>Total Booking</span>
+                    <strong>{totalBookings} Acara</strong>
                   </div>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                     <rect x="3" y="4" width="18" height="18" rx="2" />
@@ -1984,7 +2023,7 @@ export default function AdminAddPackagePage({
                 <div className="admin-desk-kpi is-yellow">
                   <div>
                     <span>Terkonfirmasi</span>
-                    <strong>12 Jadwal</strong>
+                    <strong>{confirmedBookings} Jadwal</strong>
                   </div>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                     <circle cx="12" cy="12" r="10" />
@@ -1994,7 +2033,7 @@ export default function AdminAddPackagePage({
                 <div className="admin-desk-kpi is-peach">
                   <div>
                     <span>Menunggu DP</span>
-                    <strong>4 Jadwal</strong>
+                    <strong>{pendingBookings} Jadwal</strong>
                   </div>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                     <circle cx="12" cy="12" r="10" />
@@ -2003,8 +2042,8 @@ export default function AdminAddPackagePage({
                 </div>
                 <div className="admin-desk-kpi is-lavender">
                   <div>
-                    <span>Selesai Bulan Ini</span>
-                    <strong>2 Acara</strong>
+                    <span>Selesai</span>
+                    <strong>{doneBookings} Acara</strong>
                   </div>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                     <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
@@ -2096,6 +2135,16 @@ export default function AdminAddPackagePage({
                               >
                                 {row.actionLabel}
                               </a>
+                            )}
+                            {serverBookings.length > 0 && (
+                              <button
+                                type="button"
+                                className="m-admin-saved-item__del"
+                                style={{ marginInlineStart: "0.6rem" }}
+                                onClick={() => onDeleteBooking?.(row.id)}
+                              >
+                                Hapus
+                              </button>
                             )}
                           </td>
                         </tr>

@@ -118,6 +118,24 @@ async function requireAdmin(request, env) {
   return decoded;
 }
 
+async function getActiveAdminPass(env) {
+  const fallback = env.ADMIN_PASS || "darma@2026";
+  if (!env.DB) return fallback;
+  try {
+    await ensureSchema(env.DB);
+    const row = await env.DB.prepare("SELECT payload FROM admin_profile WHERE id = 'auth' LIMIT 1").first();
+    if (row && row.payload) {
+      const parsed = JSON.parse(row.payload);
+      if (parsed && typeof parsed.password === "string" && parsed.password.length >= 6) {
+        return parsed.password;
+      }
+    }
+  } catch {
+    // ignore
+  }
+  return fallback;
+}
+
 async function handleApi(request, env, url) {
   const path = url.pathname;
   const method = request.method.toUpperCase();
@@ -127,7 +145,7 @@ async function handleApi(request, env, url) {
     const user = String(body.username || "").trim().toLowerCase();
     const pass = String(body.password || "");
     const expectedUser = (env.ADMIN_USER || "gagadarma").toLowerCase();
-    const expectedPass = env.ADMIN_PASS || "darma@2026";
+    const expectedPass = await getActiveAdminPass(env);
     const validUser = user === expectedUser || user === `${expectedUser}@darmapartyplanner.com`;
     if (!validUser || pass !== expectedPass) {
       return json({ ok: false, error: "Username atau kata sandi salah." }, 401);
@@ -278,6 +296,32 @@ async function handleApi(request, env, url) {
     }
     await env.DB.prepare("UPDATE bookings SET status = ? WHERE id = ?").bind(status, id).run();
     return json({ ok: true, id, status, statusLabel: statusLabelOf(status), ...actionOf(status) });
+  }
+
+  if (path.startsWith("/api/bookings/") && method === "DELETE") {
+    const id = decodeURIComponent(path.slice("/api/bookings/".length));
+    if (!id) return json({ ok: false, error: "Missing booking id" }, 400);
+    await env.DB.prepare("DELETE FROM bookings WHERE id = ?").bind(id).run();
+    return json({ ok: true, id });
+  }
+
+  if (path === "/api/auth/change-password" && method === "POST") {
+    const body = await request.json().catch(() => ({}));
+    const currentPassword = String(body.currentPassword || "");
+    const newPassword = String(body.newPassword || "");
+    if (newPassword.length < 6) {
+      return json({ ok: false, error: "Kata sandi baru minimal 6 karakter." }, 400);
+    }
+    const activePass = await getActiveAdminPass(env);
+    if (currentPassword !== activePass) {
+      return json({ ok: false, error: "Kata sandi saat ini tidak cocok." }, 400);
+    }
+    await env.DB.prepare(
+      "INSERT INTO admin_profile (id, payload, updated_at) VALUES ('auth', ?, ?) ON CONFLICT(id) DO UPDATE SET payload = excluded.payload, updated_at = excluded.updated_at"
+    )
+      .bind(JSON.stringify({ password: newPassword }), Date.now())
+      .run();
+    return json({ ok: true });
   }
 
   if (path === "/api/profile" && method === "PUT") {

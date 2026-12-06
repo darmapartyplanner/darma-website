@@ -149,3 +149,32 @@ export async function saveProfileApi(profile) {
     return false;
   }
 }
+
+export async function deleteBookingApi(id) {
+  try {
+    const res = await fetch(`/api/bookings/${encodeURIComponent(id)}`, {
+      method: "DELETE",
+      headers: authHeaders(),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+export async function changePasswordApi({ currentPassword, newPassword }) {
+  try {
+    const res = await fetch("/api/auth/change-password", {
+      method: "POST",
+      headers: authHeaders({ "content-type": "application/json" }),
+      body: JSON.stringify({ currentPassword, newPassword }),
+    });
+    const data = await res.json().catch(() => null);
+    if (!res.ok) {
+      return { ok: false, error: data?.error || "Gagal mengganti kata sandi." };
+    }
+    return { ok: true };
+  } catch {
+    return { ok: false, error: "Koneksi gagal. Coba lagi." };
+  }
+}
