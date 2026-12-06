@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { IG_HANDLE, WA_DISPLAY, WA_NUMBER } from "../data/content";
 import SmartImage from "./SmartImage";
+import { loginAdminApi } from "../utils/api";
 
 export default function AdminLoginPage({ onLoginSuccess, onBackToCatalog }) {
   const [username, setUsername] = useState("");
@@ -9,23 +10,26 @@ export default function AdminLoginPage({ onLoginSuccess, onBackToCatalog }) {
   const [rememberMe, setRememberMe] = useState(true);
   const [feedback, setFeedback] = useState(null); // { type: 'error' | 'info' | 'success', text: string }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const cleanUser = username.trim().toLowerCase();
 
-    if (
+    const res = await loginAdminApi({ username: cleanUser, password });
+    const localOk =
+      res.fallback &&
       (cleanUser === "gagadarma" || cleanUser === "gagadarma@darmapartyplanner.com") &&
-      password === "darma@2026"
-    ) {
+      password === "darma@2026";
+
+    if (res.ok || localOk) {
       setFeedback({
         type: "success",
         text: "Login berhasil! Mengarahkan ke Dashboard Admin...",
       });
-      onLoginSuccess?.({ rememberMe });
+      onLoginSuccess?.({ rememberMe, token: res.token || "" });
     } else {
       setFeedback({
         type: "error",
-        text: "Username atau kata sandi salah. Periksa kembali akses admin Anda.",
+        text: res.error || "Username atau kata sandi salah. Periksa kembali akses admin Anda.",
       });
     }
   };

@@ -1,6 +1,35 @@
 import { useEffect, useState } from "react";
 import { PACKAGES } from "../data/content";
 
+function compressImageFile(file, maxDim = 900, quality = 0.78) {
+  return new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, maxDim / Math.max(img.width || 1, img.height || 1));
+        const w = Math.max(1, Math.round(img.width * scale));
+        const h = Math.max(1, Math.round(img.height * scale));
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          resolve(typeof reader.result === "string" ? reader.result : null);
+          return;
+        }
+        ctx.drawImage(img, 0, 0, w, h);
+        const out = canvas.toDataURL("image/webp", quality);
+        resolve(out && out.startsWith("data:image/") ? out : canvas.toDataURL("image/jpeg", quality));
+      };
+      img.onerror = () => resolve(typeof reader.result === "string" ? reader.result : null);
+      img.src = typeof reader.result === "string" ? reader.result : "";
+    };
+    reader.onerror = () => resolve(null);
+    reader.readAsDataURL(file);
+  });
+}
+
 const CATEGORY_OPTIONS = [
   { value: "Aqiqah & Baby Shower", label: "Aqiqah & Baby", filterKey: "Aqiqah", badge: "Aqiqah • Kota Padang", variant: "pink" },
   { value: "Ulang Tahun Anak", label: "Ulang Tahun Anak", filterKey: "Ultah Anak", badge: "Kids Party • Kota Padang", variant: "yellow" },
@@ -172,13 +201,11 @@ export default function AdminAddPackagePage({
 
   const handleProfileAvatarChange = (file) => {
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === "string") {
-        setAdminProfile((prev) => ({ ...prev, avatar: reader.result }));
+    compressImageFile(file, 320, 0.8).then((dataUrl) => {
+      if (dataUrl) {
+        setAdminProfile((prev) => ({ ...prev, avatar: dataUrl }));
       }
-    };
-    reader.readAsDataURL(file);
+    });
   };
 
   const renderMobileAdminBottomNav = () => (
@@ -228,15 +255,14 @@ export default function AdminAddPackagePage({
 
   const handlePhotoChange = (slotIdx, file) => {
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
+    compressImageFile(file, 900, 0.78).then((dataUrl) => {
+      if (!dataUrl) return;
       setPhotos((prev) => {
         const next = [...prev];
-        next[slotIdx] = typeof reader.result === "string" ? reader.result : null;
+        next[slotIdx] = dataUrl;
         return next;
       });
-    };
-    reader.readAsDataURL(file);
+    });
   };
 
   const handleAddInclude = () => {

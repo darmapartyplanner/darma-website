@@ -22,9 +22,11 @@ import MobileAboutPage from "./components/MobileAboutPage";
 import { PACKAGES } from "./data/content";
 import {
   deletePackageApi,
+  fetchAdminBootstrap,
   fetchBootstrap,
   savePackageApi,
   saveProfileApi,
+  setAdminToken,
   updateBookingStatusApi,
 } from "./utils/api";
 
@@ -131,7 +133,8 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: "instant" });
   };
 
-  const handleAdminLoginSuccess = ({ rememberMe }) => {
+  const handleAdminLoginSuccess = ({ rememberMe, token }) => {
+    if (token) setAdminToken(token, rememberMe);
     setAdminAuthed(true);
     try {
       if (rememberMe) {
@@ -145,6 +148,7 @@ export default function App() {
   };
 
   const handleAdminLogout = () => {
+    setAdminToken("", false);
     setAdminAuthed(false);
     try {
       window.localStorage.removeItem(ADMIN_AUTH_KEY);
@@ -231,6 +235,17 @@ export default function App() {
           // ignore
         }
       }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!adminAuthed) return undefined;
+    let active = true;
+    fetchAdminBootstrap().then((data) => {
+      if (!active || !data) return;
       if (Array.isArray(data.bookings)) {
         setServerBookings(data.bookings);
       }
@@ -246,7 +261,7 @@ export default function App() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [adminAuthed]);
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 768px)");
